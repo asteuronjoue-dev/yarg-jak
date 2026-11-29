@@ -1029,12 +1029,18 @@ document.addEventListener('change',async e=>{
  if(instrument==='vocals'){sings.checked=true;sings.disabled=true}
  else sings.disabled=false;
  correction.querySelectorAll('select,input').forEach(input=>input.disabled=true);
- await mcChange('yarg_mc_record_player',{
-   p_request_id:member.dataset.mcEditRequest,
-   p_user_id:member.dataset.mcEditUser,
-   p_instrument:instrument,
-   p_microphone:instrument==='vocals'||sings.checked
- });
+ try {
+   await mcChange('yarg_mc_record_player',{
+     p_request_id:member.dataset.mcEditRequest,
+     p_user_id:member.dataset.mcEditUser,
+     p_instrument:instrument,
+     p_microphone:instrument==='vocals'||sings.checked
+   });
+ } finally {
+   // En cas d'erreur, garder les contrôles utilisables sans recharger la page.
+   correction.querySelector('select[name="instrument"]').disabled=false;
+   sings.disabled=instrument==='vocals';
+ }
 });
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-mc-remove]');if(!b)return;const id=b.dataset.mcRemove;if(!confirm('Retirer ce participant de la chanson ?'))return;await mcChange('yarg_mc_remove_player',{p_request_id:id,p_member_id:b.dataset.member||null,p_user_id:b.dataset.profile||null,p_is_requester:b.dataset.requester==='true'})});
 $('archive-party-button').onclick=async()=>{
