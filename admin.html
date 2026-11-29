@@ -156,6 +156,32 @@ body.party-mode #admin-party-heading{background:linear-gradient(90deg,#ff355e,#f
 .admin-tool-link{display:inline-block;border:1px solid #46837e;background:#203f3e;padding:12px 15px;border-radius:10px;color:#e8fffa;text-decoration:none;font-weight:800}.admin-tool-link:hover{background:#2f5e59}
 .mc-member-tools{margin-top:12px;padding:12px;border:1px solid #42535a;border-radius:12px;background:#1a2428}.mc-member-tools summary{cursor:pointer;font-weight:800}.mc-member-line{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:9px}.mc-member-line button{min-height:34px;padding:6px 10px}.mc-member-editor{display:grid;grid-template-columns:2fr 1fr auto;gap:9px;align-items:end;margin-top:12px}.mc-member-editor select,.mc-member-editor input{width:100%;min-width:0;background:#111719;color:#fff;border:1px solid #52646b;border-radius:8px;padding:10px;font:inherit}.mc-member-editor label{margin:0;font-size:.82rem}.mc-member-editor label select{margin-top:5px}@media(max-width:660px){.mc-member-editor{grid-template-columns:1fr}}.mc-mode-tag{border:1px solid #ffb36b;color:#ffd89f;padding:5px 9px;border-radius:8px;font-weight:850}
 
+
+/* Régie MC : corrections directes, accessibles et sans comptes invités. */
+.mc-member-edit-line{align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #344a52;padding:10px 0}
+.mc-member-edit-line:first-of-type{border-top:0}
+.mc-member-name{min-width:130px;flex:1 1 150px}
+.mc-member-correction{display:flex;align-items:center;gap:12px;flex:3 1 320px;flex-wrap:wrap}
+.mc-member-correction>label{font-size:.83rem;color:var(--ink);font-weight:750}
+.mc-member-correction select{display:block;max-width:240px;min-width:150px;background:#111719;color:#fff;border:1px solid #52646b;border-radius:8px;padding:9px;margin-top:4px;font:inherit}
+.mc-sang{display:flex!important;align-items:center;gap:8px;font-size:.88rem!important;font-weight:800;color:#f3f6f9;white-space:nowrap}
+.mc-sang input{width:19px!important;height:19px;accent-color:#25d6cc;flex:0 0 auto}
+.mc-member-editor{grid-template-columns:minmax(170px,2fr) minmax(135px,1fr) auto auto;align-items:end}
+.mc-member-editor>.mc-sang{align-self:center;padding-top:13px}
+.mc-member-editor button{white-space:nowrap}
+.mc-history-group{padding:0;overflow:hidden}
+.mc-history-group>summary{cursor:pointer;list-style:none;display:flex;align-items:center;padding:18px 20px;gap:10px}
+.mc-history-group>summary::-webkit-details-marker{display:none}
+.mc-history-group>summary::before{content:'▸';color:var(--teal);font-size:1.3rem}
+.mc-history-group[open]>summary::before{content:'▾'}
+.mc-history-group>summary h2{margin:0}
+.mc-history-group>summary:focus-visible{outline:2px solid var(--teal);outline-offset:-3px}
+.mc-history-count{display:inline-flex;align-items:center;justify-content:center;min-width:29px;padding:2px 8px;border-radius:999px;background:#334953;color:#fff;font-size:.79rem;margin-left:8px}
+.mc-history-body{padding:0 19px 18px;border-top:1px solid var(--line)}
+.mc-history-body>.help{margin-top:13px}
+@media(max-width:720px){.mc-member-editor{grid-template-columns:1fr 1fr}.mc-member-editor>.mc-sang{padding-top:5px}.mc-member-correction{flex:1 1 100%}}
+@media(max-width:420px){.mc-member-editor{grid-template-columns:1fr}.mc-member-correction select{max-width:100%}}
+
 /* Historique : deux panneaux distincts et classement MC discret. */
 .history-score-details{border:1px solid #354047;border-radius:17px;background:#1b2024;margin:0 0 26px;overflow:hidden}
 .history-score-details>summary{cursor:pointer;list-style:none;padding:21px 28px;display:flex;align-items:center;gap:12px;font-weight:850;font-size:1.1rem}
@@ -463,8 +489,14 @@ body.yarg-unified-page{
 </div>
 <div id="history-tab" hidden>
 
-<section class="card history-section"><h2>Chansons sautées</h2><p class="help">Ces chansons n’ont pas été créditées et peuvent retourner dans la file.</p><div id="history-skipped"></div></section>
-<section class="card history-section"><h2>Chansons terminées</h2><p class="help">Les prestations terminées sont conservées dans l’historique de cette soirée.</p><div id="history-completed"></div></section>
+<details class="card history-section mc-history-group" id="mc-skipped-fold">
+ <summary><h2>Chansons sautées <span class="mc-history-count" id="history-skipped-count">0</span></h2></summary>
+ <div class="mc-history-body"><p class="help">Ces chansons n’ont pas été créditées et peuvent retourner dans la file.</p><div id="history-skipped"></div></div>
+</details>
+<details class="card history-section mc-history-group" id="mc-completed-fold" open>
+ <summary><h2>Chansons terminées <span class="mc-history-count" id="history-completed-count">0</span></h2></summary>
+ <div class="mc-history-body"><p class="help">Les prestations terminées sont conservées dans l’historique de cette soirée.</p><div id="history-completed"></div></div>
+</details>
 </div>
 <section id="feedback-tab" hidden>
  <section class="card">
@@ -561,13 +593,39 @@ function pausedRockstarFor(r,name){
 }
 const activeStatuses=new Set(['waiting','full']);
 let mcRockstars=[];let mcEditingRequest=null;
-const mcInstruments=['flex','guitar','rhythm_guitar','bass','drums','drums_4lane','pro_drums','keys','pro_keys','vocals'];
-function mcMemberTools(r){
- const existing=membersFor(r).map(m=>`<div class="mc-member-line"><span class="grow">${esc(m.rockstar_name)} · ${esc(part(m.instrument_mode||m.instrument))}</span><button class="danger" type="button" data-mc-remove="${esc(r.id)}" data-member="${esc(m.id||'')}" data-profile="${esc(m.rockstar_profile_id||'')}" data-requester="${!m.id?'true':'false'}">Retirer</button></div>`).join('');
- const choices=mcRockstars.map(p=>`<option value="${esc(p.user_id)}">${esc(p.rockstar_name)}</option>`).join('');
- return `<details class="mc-member-tools"><summary>🎸 Gérer les musiciens et les instruments</summary>${existing||'<p class="help">Aucun musicien inscrit.</p>'}<form class="mc-member-editor" data-mc-assignment="${esc(r.id)}"><label>Compte Rockstar<select name="profile" required><option value="">Choisir un compte...</option>${choices}</select></label><label>Instrument<select name="instrument">${mcInstruments.map(i=>`<option value="${i}">${esc(part(i))}</option>`).join('')}</select></label><button type="submit" class="primary">Attribuer</button></form><p class="help">L’attribution est liée à un compte Rockstar. Aucun compte invité n’est créé.</p></details>`;
+const mcInstruments=['flex','guitar','bass','drums','keys','vocals'];
+function mcSimpleInstrument(mode){
+ return ({rhythm_guitar:'guitar',drums_4lane:'drums',pro_drums:'drums',pro_keys:'keys'})[mode]||mode||'flex';
 }
-
+function mcRoleOptions(selected='flex'){
+ return mcInstruments.map(i=>`<option value="${i}" ${i===selected?'selected':''}>${esc(part(i))}</option>`).join('');
+}
+function mcMemberTools(r){
+ const existing=membersFor(r).map(m=>{
+   const profile=m.rockstar_profile_id||'';
+   const mode=mcSimpleInstrument(m.instrument_mode||m.instrument);
+   const sings=mode==='vocals'||!!m.microphone;
+   const name=esc(m.rockstar_name||'Rockstar');
+   const editor=profile
+     ?`<div class="mc-member-correction" data-mc-edit-request="${esc(r.id)}" data-mc-edit-user="${esc(profile)}">
+        <label>Instrument joué<select name="instrument" aria-label="Instrument joué par ${name}">${mcRoleOptions(mode)}</select></label>
+        <label class="mc-sang"><input type="checkbox" name="sang" ${sings?'checked':''} ${mode==='vocals'?'disabled':''}> A chanté aussi</label>
+       </div>`
+     :'<span class="help">Sans compte Rockstar · participation historique non modifiable</span>';
+   return `<div class="mc-member-line mc-member-edit-line"><strong class="mc-member-name">${name}</strong>${editor}<button class="danger" type="button" data-mc-remove="${esc(r.id)}" data-member="${esc(m.id||'')}" data-profile="${esc(profile)}" data-requester="${!m.id?'true':'false'}">Retirer</button></div>`;
+ }).join('');
+ const choices=mcRockstars.map(p=>`<option value="${esc(p.user_id)}">${esc(p.rockstar_name)}</option>`).join('');
+ return `<details class="mc-member-tools" data-mc-tools-request="${esc(r.id)}"><summary>🎸 Gérer les musiciens et les instruments</summary>
+ ${existing||'<p class="help">Aucun musicien inscrit.</p>'}
+ ${r.status==='skipped'?'':`<form class="mc-member-editor" data-mc-assignment="${esc(r.id)}">
+   <label>Compte Rockstar<select name="profile" required><option value="">Choisir un compte...</option>${choices}</select></label>
+   <label>Instrument<select name="instrument">${mcRoleOptions()}</select></label>
+   <label class="mc-sang"><input type="checkbox" name="sang"> A chanté aussi</label>
+   <button type="submit" class="primary">+ Ajouter</button>
+ </form>`}
+ <p class="help">Modifie l’instrument ou coche « A chanté aussi » : la correction s’enregistre directement, sans confirmation. Comptes Rockstar uniquement.</p>
+ </details>`;
+}
 async function syncMcControls(){
   const {data,error}=await sb.rpc('yarg_owner_mc_snapshot');
   if(error){notice('Liste des MC : '+error.message,true);return;}
@@ -702,15 +760,9 @@ function mcSongTools(r){
     <button class="primary" type="submit" disabled>💾 Enregistrer la chanson jouée</button></form>
   </details>`;
 }
-function mcGuestHistoryForm(r){
- return `<form class="mc-history-guest" data-mc-history-guest="${esc(r.id)}">
-  <label>Invité sans compte<input type="text" name="name" maxlength="60" placeholder="Nom affiché" required></label>
-  <label>Instrument joué<select name="instrument">${mcInstruments.map(i=>`<option value="${esc(i)}">${esc(part(i))}</option>`).join('')}</select></label>
-  <button type="submit" class="primary">+ Ajouter ce participant</button></form>`;
-}
 function historyRow(r){return `<div class="row"><div class="grow"><div class="song">${esc(r.song_title||'Chanson sans titre')}</div>
  <div class="muted">${esc(r.song_artist||'')}${r.band_name?' · 🤘 '+esc(r.band_name):''}</div>${people(r)}
- <details class="mc-history-tools"><summary>🛠️ Corriger les participants ou la chanson</summary>${mcMemberTools(r)}${mcGuestHistoryForm(r)}${mcSongTools(r)}</details>
+ <details class="mc-history-tools" data-mc-history-request="${esc(r.id)}"><summary>🛠️ Corriger les participants ou la chanson</summary>${mcMemberTools(r)}${mcSongTools(r)}</details>
  </div><div class="actions"><button data-action="reactivate" data-id="${esc(r.id)}">${r.status==='skipped'?'↩ Réactiver':'↩ Remettre en file (annule les points)'}</button></div></div>`;}
 function renderMcWithdrawals(){
  const panel=$('mc-withdrawals'),host=$('mc-withdrawals-list');
@@ -762,6 +814,8 @@ $('mc-preflight-reset').onclick=()=>{
  document.querySelectorAll('[data-preflight]').forEach(input=>input.checked=false);savePreflight();
 };
 function render(){
+ const openMemberTools=new Set([...document.querySelectorAll('details[data-mc-tools-request][open]')].map(el=>el.dataset.mcToolsRequest));
+ const openHistoryTools=new Set([...document.querySelectorAll('details[data-mc-history-request][open]')].map(el=>el.dataset.mcHistoryRequest));
  if(!snapshot)return;
  renderMcWithdrawals();
  const s=snapshot.settings||{};const session=snapshot.session||{};
@@ -780,6 +834,10 @@ function render(){
   const completed=history.filter(r=>r.status==='completed'||r.status==='played');
   $('history-skipped').innerHTML=skipped.length?skipped.map(historyRow).join(''):'<div class="empty">Aucune chanson sautée.</div>';
   $('history-completed').innerHTML=completed.length?completed.map(historyRow).join(''):'<div class="empty">Aucune chanson terminée.</div>';
+  $('history-skipped-count').textContent=String(skipped.length);
+  $('history-completed-count').textContent=String(completed.length);
+  document.querySelectorAll('details[data-mc-tools-request]').forEach(el=>{if(openMemberTools.has(el.dataset.mcToolsRequest))el.open=true});
+  document.querySelectorAll('details[data-mc-history-request]').forEach(el=>{if(openHistoryTools.has(el.dataset.mcHistoryRequest))el.open=true});
  $('total-done').textContent=String(rows.filter(r=>['completed','played'].includes(r.status)).length);
  $('total-waiting').textContent=String(upcoming.length);
  if(!hasLoadedSettings){$('party-name').value=s.party_name||'';$('mc-name').value=s.mc_name||'';$('party-mode').checked=partyStillOn(s);hasLoadedSettings=true;}
@@ -948,7 +1006,36 @@ async function loadBandVisibility(){
 }
 async function loadMcRockstars(){const {data,error}=await sb.rpc('yarg_mc_rockstars');if(error){notice('Comptes Rockstar : '+error.message,true);return}mcRockstars=data||[];render();}
 async function mcChange(name,args){try{const {error}=await sb.rpc(name,args);if(error)throw error;notice('Modification enregistrée.');await load()}catch(e){notice(e.message||String(e),true)}}
-document.addEventListener('submit',async e=>{const form=e.target.closest('form[data-mc-assignment]');if(!form)return;e.preventDefault();const id=form.dataset.mcAssignment,profile=form.elements.profile.value,instrument=form.elements.instrument.value;if(!profile)return;if(!confirm('Attribuer '+instrument+' au compte sélectionné pour cette chanson ?'))return;await mcChange('yarg_mc_assign_player',{p_request_id:id,p_user_id:profile,p_instrument:instrument})});
+document.addEventListener('submit',async e=>{
+ const form=e.target.closest('form[data-mc-assignment]');if(!form)return;
+ e.preventDefault();
+ const profile=form.elements.profile.value;
+ if(!profile){notice('Sélectionne un compte Rockstar.',true);return;}
+ await mcChange('yarg_mc_record_player',{
+   p_request_id:form.dataset.mcAssignment,
+   p_user_id:profile,
+   p_instrument:form.elements.instrument.value,
+   p_microphone:form.elements.sang.checked
+ });
+});
+document.addEventListener('change',async e=>{
+ const field=e.target;
+ const correction=field.closest('.mc-member-correction');
+ if(!correction || !field.matches('select[name="instrument"],input[name="sang"]'))return;
+ const member=correction.closest('[data-mc-edit-request]');
+ if(!member||!member.dataset.mcEditUser)return;
+ const instrument=correction.querySelector('select[name="instrument"]').value;
+ const sings=correction.querySelector('input[name="sang"]');
+ if(instrument==='vocals'){sings.checked=true;sings.disabled=true}
+ else sings.disabled=false;
+ correction.querySelectorAll('select,input').forEach(input=>input.disabled=true);
+ await mcChange('yarg_mc_record_player',{
+   p_request_id:member.dataset.mcEditRequest,
+   p_user_id:member.dataset.mcEditUser,
+   p_instrument:instrument,
+   p_microphone:instrument==='vocals'||sings.checked
+ });
+});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-mc-remove]');if(!b)return;const id=b.dataset.mcRemove;if(!confirm('Retirer ce participant de la chanson ?'))return;await mcChange('yarg_mc_remove_player',{p_request_id:id,p_member_id:b.dataset.member||null,p_user_id:b.dataset.profile||null,p_is_requester:b.dataset.requester==='true'})});
 $('archive-party-button').onclick=async()=>{
  if(busy)return;
@@ -1514,12 +1601,6 @@ document.addEventListener('submit',async e=>{
  const songId=form.elements.song_id.value;if(!songId)return;
  if(!confirm('Remplacer le titre enregistré par « '+form.elements.song_title.value+' » ? Les points seront recalculés avec la durée réelle.'))return;
  await mcChange('yarg_mc_change_song',{p_request_id:form.dataset.mcSongEdit,p_song_id:songId,p_title:form.elements.song_title.value,p_artist:form.elements.song_artist.value,p_duration_seconds:Number(form.elements.duration.value)});
-});
-document.addEventListener('submit',async e=>{
- const form=e.target.closest('[data-mc-history-guest]');if(!form)return;
- e.preventDefault();
- if(!confirm('Ajouter '+form.elements.name.value+' à cette prestation terminée ?'))return;
- await mcChange('yarg_mc_add_history_guest',{p_request_id:form.dataset.mcHistoryGuest,p_name:form.elements.name.value.trim(),p_instrument:form.elements.instrument.value,p_difficulty:'any'});
 });
 async function init(){try{const {data,error}=await sb.auth.getUser();if(error||!data?.user){$('auth').hidden=false;return;}const {data:allowed,error:checkError}=await sb.rpc('yarg_admin_whoami');if(checkError)throw checkError;if(!allowed){$('forbidden').hidden=false;return;}document.querySelectorAll('.yarg-navigation a[href="admin.html"]').forEach(a=>a.hidden=false);const {data:isOwner,error:ownerError}=await sb.rpc('yarg_owner_whoami');if(!ownerError&&isOwner){$('owner-tab-button').hidden=false;$('rockstars-tab-button').hidden=false;await loadOwner();await syncMcControls();await loadArchivedSessions()}$('app').hidden=false;await load();await loadMcRockstars();await loadMcPlaylists();setInterval(()=>{if(!document.hidden && $('scene-tab').hidden && $('history-tab').hidden)load()},15000);setInterval(()=>{if(!document.hidden && !$('owner-tab').hidden && ownerData.library.length && !document.querySelector('.owner-library-match[open]'))void loadOwner()},60000);}catch(e){notice('Erreur de connexion : '+e.message,true);$('auth').hidden=false}}
 init();
