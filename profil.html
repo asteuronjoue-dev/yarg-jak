@@ -34,6 +34,22 @@ body.party-mode #profile-heading{background:linear-gradient(90deg,#ff355e,#ff9f1
 #profile-heading + p{margin:3px 0 12px;max-width:800px}
 #notice{min-height:0;margin:0 0 10px}#notice:empty{display:none}
 #profile>.card:first-child{margin-top:8px}
+
+.archive-party-row{border:1px solid #40525c;border-radius:12px;margin:12px 0;background:#1d262a;overflow:hidden}
+.archive-party-row>summary{cursor:pointer;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px}
+.archive-party-row>summary span{font-size:.84rem;color:#b3c8d0}
+.archive-party-content{padding:12px 16px;border-top:1px solid #40525c}
+.archive-song-claim{display:flex;gap:12px;align-items:end;flex-wrap:wrap;padding:14px 0;border-top:1px solid #40525c}
+.archive-song-claim:first-child{border-top:0}
+.archive-song-title{flex:2 1 200px;display:grid;gap:3px}
+.archive-song-title small{color:#b3c8d0}
+.archive-claim-status{color:#94e9d1!important;font-weight:800}
+.archive-song-claim>label{font-size:.83rem;display:grid;gap:5px}
+.archive-song-claim select{background:#10191e;color:white;border:1px solid #546b79;border-radius:8px;padding:10px;min-width:115px}
+.archive-song-claim .archive-song-mic{display:flex;align-items:center;gap:8px;min-height:42px;white-space:nowrap}
+.archive-song-mic input{width:19px;height:19px;accent-color:#25d6cc}
+@media(max-width:600px){.archive-song-title{flex-basis:100%}.archive-song-claim button{flex:1}}
+
 .profile-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:6px;background:#191e22;border:1px solid #354047;border-radius:12px;margin:12px 0 15px}
 .profile-tab{flex:1 1 135px;background:transparent;border-color:transparent;color:#c6d1d4}
 .profile-tab[aria-selected="true"]{background:#ff8a24;color:#17120e;border-color:#ff8a24}
@@ -212,6 +228,7 @@ body.yarg-unified-page{
 <button type="button" class="profile-tab" data-profile-tab="notifications" aria-selected="false">Notifications</button>
 <button type="button" class="profile-tab" data-profile-tab="favorites" aria-selected="false">Mes favoris</button>
 <button type="button" class="profile-tab" data-profile-tab="statistics" aria-selected="false">Statistiques</button>
+<button type="button" class="profile-tab" data-profile-tab="performances" aria-selected="false">Prestations passées</button>
 
 </div>
 <div class="profile-panel" id="notifications-panel" hidden>
@@ -234,6 +251,7 @@ body.yarg-unified-page{
 <p class="hint" id="push-status" role="status" aria-live="polite"></p>
 <p class="hint">Sur iPhone, les notifications nécessitent l’application ajoutée à l’écran d’accueil depuis Safari.</p>
 </section></div>
+<div class="profile-panel" id="performances-panel" hidden><div class="card"><div class="topline"><h2>Réclamer mes prestations</h2><button type="button" id="archive-claim-refresh" class="ghost small">↻ Actualiser</button></div><p class="hint">Tu as 24 heures après l’archivage d’une soirée pour réclamer ou corriger les instruments joués. Il faut avoir été présent à la soirée. Chaque demande doit être approuvée par un MC avant de compter pour tes titres.</p><div id="archive-claim-list" aria-live="polite"></div></div></div>
 <div class="profile-panel" id="statistics-panel" hidden><div class="card"><h2>Statistiques à vie</h2><div class="statgrid" id="stats"></div></div></div>
 <div class="profile-panel" id="achievements-panel"><div class="card"><div class="topline"><h2>Collection de titres</h2></div><p class="hint">Équipe un titre pour l'afficher dans la file. Le privilège Initié reste actif, quel que soit ton titre.</p><div id="titles"></div></div></div>
 <div id="yarg-unlock-backdrop" class="yarg-unlock-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="yarg-unlock-heading">
@@ -629,11 +647,73 @@ async function initialize(){
   }
  }catch(err){$('guest-account-info').hidden=false;$('auth').hidden=false;message(window.yargErrorMessage(err,'Impossible de charger ton profil. Recharge la page; si le problème persiste, préviens Jak.'),true)}
 }
+
+/* Les revendications de prestations archivées restent en attente d'une validation MC. */
+const claimRoles=[['flex','Flex'],['guitar','Guitare'],['bass','Basse'],['drums','Batterie'],['keys','Clavier'],['vocals','Chant']];
+const claimText=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const claimSimpleRole=mode=>({rhythm_guitar:'guitar',pro_drums:'drums',drums_4lane:'drums',pro_keys:'keys'})[mode]||mode||'flex';
+let archivedClaimBusy=false;
+async function loadArchivedClaims(){
+ if(!state.user||archivedClaimBusy)return;
+ const host=$('archive-claim-list');archivedClaimBusy=true;
+ host.innerHTML='<p class="hint">Chargement des soirées archivées…</p>';
+ try{
+  const {data,error}=await sb.rpc('yarg_my_archived_performances');if(error)throw error;
+  if(!data?.length){host.innerHTML='<p class="hint">Aucune soirée archivée récente.</p>';return}
+  host.innerHTML=data.map(party=>{
+   const deadline=Date.parse(party.deadline||'');
+   const within=Number.isFinite(deadline)&&Date.now()<deadline;
+   const expires=Number.isFinite(deadline)?new Date(deadline).toLocaleString('fr-CA',{dateStyle:'medium',timeStyle:'short'}):'—';
+   const status=party.present?'Présence confirmée':'Présence non confirmée';
+   const songs=party.present?(party.songs||[]):[];
+   return `<details class="archive-party-row" ${within&&party.present?'open':''}>
+    <summary><strong>${claimText(party.session_name)}</strong><span>${claimText(status)} · ${within?'Jusqu’au '+expires:'Délai terminé'}</span></summary>
+    <div class="archive-party-content">${!party.present?'<p class="hint">Seul le propriétaire peut confirmer ta présence à cette soirée. Aucun crédit ne peut être réclamé pour le moment.</p>':!songs.length?'<p class="hint">Aucune chanson terminée pour cette soirée.</p>':songs.map(song=>{
+     const mode=claimSimpleRole(song.claim_instrument||song.credited_instrument);
+     const singing=!!(song.claim_status? song.claim_microphone : song.credited_microphone);
+     const wasVocals=mode==='vocals';
+     const label={pending:'En attente du MC',approved:'Approuvée',rejected:'Refusée'}[song.claim_status]||'Aucune réclamation';
+     const existing=song.credited_instrument? `<small>Enregistré : ${claimText(claimSimpleRole(song.credited_instrument))}${song.credited_microphone?' + chant':''}</small>` : '<small>Pas encore crédité à ton compte</small>';
+     return `<form class="archive-song-claim" data-archive-song="${claimText(song.request_id)}">
+       <div class="archive-song-title"><strong>${claimText(song.title||'Chanson sans titre')} — ${claimText(song.artist||'')}</strong>${existing}<small class="archive-claim-status">${label}</small></div>
+       <label>Instrument<select name="instrument" ${within?'':'disabled'}>${claimRoles.map(([key,value])=>`<option value="${key}" ${mode===key?'selected':''}>${value}</option>`).join('')}</select></label>
+       <label class="archive-song-mic"><input type="checkbox" name="microphone" ${singing||wasVocals?'checked':''} ${!within||wasVocals?'disabled':''}> A chanté aussi</label>
+       <button type="submit" class="primary" ${within?'':'disabled'}>${song.claim_status?'Modifier la réclamation':'Réclamer'}</button>
+     </form>`;
+    }).join('')}</div></details>`;
+  }).join('');
+ }catch(e){host.innerHTML='<p class="hint">Impossible de charger tes prestations : '+claimText(e.message||e)+'</p>'}
+ finally{archivedClaimBusy=false}
+}
+$('archive-claim-refresh').addEventListener('click',()=>void loadArchivedClaims());
+$('archive-claim-list').addEventListener('change',e=>{
+ if(!e.target.matches('select[name="instrument"]'))return;
+ const form=e.target.closest('form');
+ const microphone=form.querySelector('input[name="microphone"]');
+ if(e.target.value==='vocals'){microphone.checked=true;microphone.disabled=true}
+ else microphone.disabled=false;
+});
+$('archive-claim-list').addEventListener('submit',async e=>{
+ const form=e.target.closest('[data-archive-song]');if(!form)return;e.preventDefault();
+ const role=form.elements.instrument.value;
+ const microphone=form.querySelector('input[name="microphone"]');
+ const button=form.querySelector('button[type="submit"]');button.disabled=true;
+ try{
+  const {error}=await sb.rpc('yarg_submit_archive_performance_claim',{
+   p_request_id:form.dataset.archiveSong,p_instrument:role,
+   p_microphone:role==='vocals'||microphone.checked
+  });if(error)throw error;
+  message('Réclamation envoyée au MC pour approbation.');
+  await loadArchivedClaims();
+ }catch(err){message('Réclamation impossible : '+(err.message||err),true);button.disabled=false}
+});
+
 // Navigation des onglets, sans perdre les données du profil.
 document.querySelectorAll('[data-profile-tab]').forEach(btn=>btn.addEventListener('click',()=>{
  document.querySelectorAll('[data-profile-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===btn)));
  document.querySelectorAll('.profile-panel').forEach(panel=>panel.hidden=panel.id!==btn.dataset.profileTab+'-panel');
  if(btn.dataset.profileTab==='favorites')loadProfileFavorites();
+  if(btn.dataset.profileTab==='performances')void loadArchivedClaims();
   if(btn.dataset.profileTab==='notifications'&&window.YargPush)window.dispatchEvent(new Event('yarg-notifications-tab-open'));
 }));
 let favoritesLoading=false;
