@@ -598,7 +598,7 @@ function mcSimpleInstrument(mode){
  return ({rhythm_guitar:'guitar',drums_4lane:'drums',pro_drums:'drums',pro_keys:'keys'})[mode]||mode||'flex';
 }
 function mcRoleOptions(selected='flex'){
- return mcInstruments.map(i=>`<option value="${i}" ${i===selected?'selected':''}>${esc(part(i))}</option>`).join('');
+ return mcInstruments.map(i=>`<option value="${i}" ${i===selected?'selected':''}>${esc(({flex:'Flex',guitar:'Guitare',bass:'Basse',drums:'Batterie',keys:'Clavier',vocals:'Chant'})[i])}</option>`).join('');
 }
 function mcMemberTools(r){
  const existing=membersFor(r).map(m=>{
