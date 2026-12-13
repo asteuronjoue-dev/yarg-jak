@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 716 716">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#100923"/><stop offset=".55" stop-color="#1b1037"/><stop offset="1" stop-color="#080817"/></linearGradient>
+ <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".16" stop-color="#ff36d7"/><stop offset=".42" stop-color="#5deaff"/><stop offset=".7" stop-color="#ff9b31"/><stop offset="1" stop-color="#ff39c8"/></linearGradient>
+ <linearGradient id="tree" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#39f3b2"/><stop offset=".45" stop-color="#087d75"/><stop offset="1" stop-color="#063c50"/></linearGradient>
+ <linearGradient id="guitar" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffdc82"/><stop offset=".28" stop-color="#ff3c55"/><stop offset=".7" stop-color="#9d164e"/><stop offset="1" stop-color="#261044"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff6ad"/><stop offset=".5" stop-color="#ffb629"/><stop offset="1" stop-color="#f36b20"/></linearGradient>
+ <linearGradient id="title" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".7" stop-color="#f4f2ff"/><stop offset="1" stop-color="#ffb6f4"/></linearGradient>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<rect width="716" height="716" rx="56" fill="url(#bg)"/>
+<g opacity=".85" filter="url(#glow)">
+ <path d="M90 80L205 80 145 225Z" fill="#04d9ff" opacity=".22"/>
+ <path d="M626 80L510 80 570 225Z" fill="#ff32c9" opacity=".22"/>
+ <path d="M358 35V135M310 54L406 132M406 54L310 132" stroke="#fff2b1" stroke-width="3" opacity=".75"/>
+ <circle cx="105" cy="126" r="17" fill="#21eaff"/><circle cx="610" cy="126" r="17" fill="#ff44c8"/>
+ <path d="M105 143L58 316M610 143L658 316" stroke="#45dfff" stroke-width="17" opacity=".2"/>
+</g>
+<g stroke="#d7f7ff" stroke-width="5" opacity=".9" fill="none">
+ <path d="M102 258v-45m-22 22h44m-38-16 32 32m0-32-32 32"/>
+ <path d="M615 258v-45m-22 22h44m-38-16 32 32m0-32-32 32"/>
+ <path d="M185 180v-28m-14 14h28m-24-10 20 20m0-20-20 20" opacity=".6"/>
+ <path d="M532 180v-28m-14 14h28m-24-10 20 20m0-20-20 20" opacity=".6"/>
+</g>
+<g fill="none" stroke-linecap="round" filter="url(#glow)">
+ <path d="M150 205q-25-45 0-73m0 0q-2 35 28 49m-28-49q35 10 42 40" stroke="#ffb33d" stroke-width="5"/>
+ <path d="M555 206q25-45 0-73m0 0q2 35-28 49m28-49q-35 10-42 40" stroke="#4cecff" stroke-width="5"/>
+ <path d="M250 140l10 19 21 3-15 15 4 21-20-10-19 10 4-21-15-15 21-3z" fill="#ffcf55" stroke="#fff1a8" stroke-width="2"/>
+ <path d="M463 142l7 14 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#ff56d7" stroke="#ffc2f4" stroke-width="2"/>
+</g>
+<!-- Drum kit -->
+<g stroke="#f3b6ff" stroke-width="5" fill="#3b1c5a">
+ <path d="M455 390v-90m-36 0h72m-36 0l-26-35m26 35 28-35" fill="none"/>
+ <ellipse cx="455" cy="298" rx="52" ry="12" fill="#e34ac6"/><ellipse cx="455" cy="298" rx="36" ry="7" fill="#ffd6f7"/>
+ <path d="M515 400v-68m-24 0h48" fill="none"/><ellipse cx="515" cy="332" rx="37" ry="9" fill="#42dfff"/>
+ <path d="M415 421v-57m-23 0h46" fill="none"/><ellipse cx="415" cy="364" rx="32" ry="8" fill="#ffb33d"/>
+ <ellipse cx="473" cy="432" rx="55" ry="38" fill="#7a1e74"/><ellipse cx="473" cy="423" rx="55" ry="38" fill="#b42c9e"/>
+ <ellipse cx="473" cy="423" rx="43" ry="27" fill="none" stroke="#ffb2ed" stroke-width="4"/>
+ <path d="M445 457v40m56-40v40" stroke="#c4c6ff"/>
+</g>
+<!-- Christmas guitar-tree -->
+<g filter="url(#glow)">
+ <path d="M358 115l-27 38h18l-35 48h25l-49 59h43l-64 70h60l-78 88h91v67h42v-67h91l-78-88h60l-64-70h43l-49-59h25l-35-48h18z" fill="url(#tree)" stroke="#66f5d2" stroke-width="3"/>
+ <path d="M358 108l-18 34h36z" fill="url(#gold)" stroke="#fff4b5" stroke-width="3"/>
+ <path d="M358 108v-24m-12 12h24m-21-9 18 18m0-18-18 18" stroke="#fff2aa" stroke-width="4" fill="none"/>
+ <path d="M285 265q80 55 146 6t-2 71q-72 48-146-5t2 69q70 46 144-4" fill="none" stroke="#ffcf54" stroke-width="7" stroke-linecap="round"/>
+ <g fill="#ffe46c" stroke="#fff9d1" stroke-width="2">
+  <circle cx="318" cy="254" r="7"/><circle cx="370" cy="285" r="7"/><circle cx="421" cy="265" r="7"/><circle cx="315" cy="338" r="7"/><circle cx="375" cy="369" r="7"/><circle cx="428" cy="344" r="7"/>
+ </g>
+ <g fill="#ff426f" stroke="#ffd6e6" stroke-width="3"><circle cx="332" cy="210" r="13"/><circle cx="405" cy="315" r="12"/><circle cx="289" cy="383" r="12"/></g>
+ <g fill="#45e7ff" stroke="#d5fcff" stroke-width="3"><circle cx="390" cy="233" r="10"/><circle cx="345" cy="354" r="10"/></g>
+</g>
+<!-- Electric guitar at the heart of the tree -->
+<g transform="rotate(-8 355 390)" filter="url(#glow)">
+ <path d="M344 235h29v205c0 19 22 29 31 52 13 33-7 68-36 74-15 3-27-4-36-13-12 9-28 12-43 6-28-11-39-47-21-73 11-17 32-27 32-48V235z" fill="url(#guitar)" stroke="#ffdf9c" stroke-width="4"/>
+ <rect x="343" y="204" width="31" height="245" rx="8" fill="#2a1934" stroke="#f8cda3" stroke-width="3"/>
+ <path d="M350 215v226m7-226v226m7-226v226m7-226v226" stroke="#fff3ce" stroke-width="1.5"/>
+ <path d="M340 260h37m-37 7h37" stroke="#e4c8a2" stroke-width="5"/>
+ <rect x="338" y="366" width="41" height="12" rx="4" fill="#f6d5a0"/>
+ <rect x="338" y="395" width="41" height="12" rx="4" fill="#f6d5a0"/>
+ <circle cx="359" cy="421" r="12" fill="#fff0c5" stroke="#251b36" stroke-width="5"/>
+ <circle cx="326" cy="474" r="5" fill="#ffe0a2"/><circle cx="386" cy="474" r="5" fill="#ffe0a2"/>
+</g>
+<!-- Gifts -->
+<g stroke="#ffe4aa" stroke-width="4">
+ <rect x="76" y="482" width="108" height="75" rx="8" fill="#a81e53"/><path d="M130 482v75m-54-40h108" stroke="#ffd55b" stroke-width="10"/>
+ <path d="M130 482q-40-40-45-7t45 7q40-40 45-7t-45 7" fill="#ffd55b"/>
+ <rect x="534" y="475" width="108" height="82" rx="8" fill="#117b83"/><path d="M588 475v82m-54-42h108" stroke="#ffca4d" stroke-width="10"/>
+ <path d="M588 475q-40-40-45-7t45 7q40-40 45-7t-45 7" fill="#ffca4d"/>
+</g>
+<path d="M42 575q72-24 144 0t144 0 144 0 144 0 100 0v91H42z" fill="#111025" opacity=".95"/>
+<!-- Crowd silhouettes -->
+<g fill="#09091b" stroke="#fb49d1" stroke-width="3">
+ <path d="M35 716v-67q-2-25 21-35 25-13 48 2 19 13 17 36v64z"/>
+ <path d="M100 716v-50q-4-32 24-43 25-10 46 8 16 13 14 35v50z"/>
+ <path d="M180 716v-63q-2-28 24-42 23-12 48 5 20 14 18 37v63z"/>
+ <path d="M270 716v-50q-2-33 28-45 25-9 45 10 14 13 13 35v50z"/>
+ <path d="M370 716v-58q-2-29 24-43 25-13 50 4 19 13 18 39v58z"/>
+ <path d="M460 716v-50q-2-31 25-43 24-11 45 8 17 15 15 35v50z"/>
+ <path d="M545 716v-64q-1-27 23-40 24-13 48 4 18 13 17 36v64z"/>
+ <path d="M625 716v-52q-1-31 25-44 23-11 45 7 17 14 15 37v52z"/>
+</g>
+<g stroke="#fb49d1" stroke-width="8" stroke-linecap="round" fill="none">
+ <path d="M75 656v-52m0 0l-19-18m19 18 19-18"/>
+ <path d="M230 657v-57m0 0l-18-17m18 17 18-17"/>
+ <path d="M415 653v-56m0 0l-18-17m18 17 18-17"/>
+ <path d="M598 654v-54m0 0l-18-17m18 17 18-17"/>
+</g>
+<text x="358" y="635" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="76" font-weight="900" font-style="italic" letter-spacing="-3" fill="#09091a" opacity=".8" transform="translate(0 8)">HOLIDAYS</text>
+<text x="358" y="630" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="76" font-weight="900" font-style="italic" letter-spacing="-3" fill="url(#title)" stroke="#f5d9ff" stroke-width="1.5" paint-order="stroke fill" filter="url(#glow)">HOLIDAYS</text>
+<rect x="9" y="9" width="698" height="698" rx="49" fill="none" stroke="url(#frame)" stroke-width="11" filter="url(#glow)"/>
+<rect x="20" y="20" width="676" height="676" rx="40" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>
+</svg>
