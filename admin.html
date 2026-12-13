@@ -1104,11 +1104,14 @@ async function loadMcFeedback(){
 $('mc-feedback-refresh').addEventListener('click',loadMcFeedback);
 document.querySelectorAll('button[data-tab]').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('button[data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
- for(const id of ['scene','history','claims','settings','playlists','feedback','attendance','rockstars','owner'])$(id+'-tab').hidden=id!==b.dataset.tab;
+ // Keep this list synchronized with the panels that actually exist.
+ for(const id of ['scene','history','settings','playlists','feedback','attendance','rockstars','owner']){
+  const panel=$(id+'-tab');
+  if(panel)panel.hidden=id!==b.dataset.tab;
+ }
  if(b.dataset.tab==='settings'){void loadBandVisibility();void loadPushHealth();}
  if(b.dataset.tab==='feedback')void loadMcFeedback();
-  
-  if(b.dataset.tab==='attendance')void loadArchiveAttendanceSessions();
+ if(b.dataset.tab==='attendance')void loadArchiveAttendanceSessions();
 });
 
 
