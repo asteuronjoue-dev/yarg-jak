@@ -683,7 +683,7 @@ function yargReplyFor(r,name,userId){
 function mcDifficulty(level){return ({beginner:'Débutant',easy:'Facile',medium:'Moyen',hard:'Difficile',expert:'Expert',any:'Au choix'})[level]||level||'Non précisée'}
 
 const mcFallbackIcons={vocals:'assets/medals/vocals-fallback.png',vocal2:'assets/medals/vocals-harmony-2.png',vocal3:'assets/medals/vocals-harmony-3.png',guitar:'assets/medals/guitar-fallback.png',rhythm_guitar:'assets/medals/rhythm_guitar-fallback.png',bass:'assets/medals/bass-fallback.png',drums:'assets/medals/drums-fallback.png',keys:'assets/medals/keys-fallback.png'};
-const mcPhysicalGuitars={'osp uze':'assets/ospuze-rockband.png',crkd:'assets/blue-guitar-crkd.png',sunburst:'assets/sunburst-guitar-hero.png','precision-bass':'assets/precision-bass.png'};
+const mcPhysicalGuitars={crkd:'assets/blue-guitar-crkd.png',sunburst:'assets/sunburst-guitar-hero.png','precision-bass':'assets/precision-bass.png'};
 function mcInstrumentIcon(mode){const key=['drums','drums_4lane','pro_drums'].includes(mode)?'drums':['keys','pro_keys'].includes(mode)?'keys':mode;return mcFallbackIcons[key]||null;}
 function mcVocalIcon(harmony){const n=Number(harmony)||1;return mcFallbackIcons[n===2?'vocal2':n===3?'vocal3':'vocals'];}
 function mcIcon(src,label){return src?`<img class="mc-performer-icon" src="${esc(src)}" alt="${esc(label)}" title="${esc(label)}" loading="lazy">`:'';}
@@ -700,7 +700,7 @@ function mcPerformerMarkup(r,m){
  if(mode==='flex')tags.push('<span class="mc-performer-tag">Peu importe</span>');
  if(mode!=='vocals'&&mode!=='flex'&&m.difficulty)tags.push(`<span class="mc-performer-tag mc-performer-difficulty">${esc(mcDifficulty(m.difficulty))}</span>`);
  const guitarKey=String(m.preferred_guitar||'').trim().toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ');
- const guitarId=guitarKey==='ospuze'?'osp uze':guitarKey;
+ const guitarId=guitarKey;
  const photo=mcPhysicalGuitars[guitarId];
  const photoHtml=photo?`<img class="mc-performer-guitar" src="${esc(photo)}" alt="Guitare physique sélectionnée" loading="lazy">`:'<span class="mc-performer-guitar-space" aria-hidden="true"></span>';
  return `<div class="mc-performer"><span class="mc-performer-icons">${instrumentImage}${vocalImage}</span><span class="mc-performer-name">${esc(m.rockstar_name)}</span><span class="mc-performer-info">${tags.join('')}</span>${photoHtml}<span class="mc-performer-state">${yargReplyFor(r,m.rockstar_name,m.rockstar_profile_id)}</span></div>`;
