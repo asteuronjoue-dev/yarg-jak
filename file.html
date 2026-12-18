@@ -1061,7 +1061,7 @@ function memberLine(name,instrument,difficulty,microphone,harmony,preferredGuita
  const myRow=owned || (!IS_PUBLIC_DISPLAY && !!profileId && !!myAuthId && String(profileId)===String(myAuthId));
  const sings=instrument==='vocals'||!!microphone;
  const isGuitar=['guitar','bass','rhythm_guitar'].includes(instrument);
- const guitarLabel=({'osp uze':'OSPUZE - Rockband',crkd:'Blue Guitar - CRKD',sunburst:'Sunburst - Guitar Hero','precision-bass':'Fender Precision Bass'})[preferredGuitar]||'';
+ const guitarLabel=({crkd:'Blue Guitar - CRKD',sunburst:'Sunburst - Guitar Hero','precision-bass':'Fender Precision Bass'})[preferredGuitar]||'';
  const guitarSrc=isGuitar?joinGuitarPhotos[preferredGuitar]:null;
  const guitarThumbnail=guitarSrc?`<img class="yarg-guitar-thumbnail" src="${esc(guitarSrc)}" alt="Guitare choisie : ${esc(guitarLabel)}" title="${esc(guitarLabel)}" loading="lazy" onerror="this.hidden=true">`:'';
  const harmonyNumber=Number(harmony)||0;
@@ -1223,8 +1223,8 @@ function harmonyOptions(r){
  const count=Math.max(1,Math.min(3,Number(r.vocal_parts)||1));
  return Array.from({length:count},(_,i)=>`<option value="${i+1}">Harmonie ${i+1}${i===0?" (chant principal)":""}</option>`).join("");
 }
-const joinGuitars=[['','Peu importe — je prendrai une guitare restante'],['osp uze','OSPUZE - Rockband'],['crkd','Blue Guitar - CRKD'],['sunburst','Sunburst - Guitar Hero'],['precision-bass','Fender Precision Bass (basse seulement)']];
-const joinGuitarPhotos={'osp uze':'assets/ospuze-rockband.png',crkd:'assets/blue-guitar-crkd.png',sunburst:'assets/sunburst-guitar-hero.png','precision-bass':'assets/precision-bass.png'};
+const joinGuitars=[['','Peu importe — je prendrai une guitare restante'],['crkd','Blue Guitar - CRKD'],['sunburst','Sunburst - Guitar Hero'],['precision-bass','Fender Precision Bass (basse seulement)']];
+const joinGuitarPhotos={crkd:'assets/blue-guitar-crkd.png',sunburst:'assets/sunburst-guitar-hero.png','precision-bass':'assets/precision-bass.png'};
 function joinGuitarChoices(r,instrument){
  const taken=new Set(membersFor(r.id).map(m=>m.preferred_guitar).filter(Boolean));
  const saved=joinPrefs().guitar||'';
