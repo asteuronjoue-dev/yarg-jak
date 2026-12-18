@@ -357,9 +357,9 @@ function applyMemberPreferences(m){
  // A physical guitar is optional: default to « Peu importe » rather than restoring a previous reservation.
 }
 
-const guitarNames=[['','Peu importe — je prendrai une guitare restante'],['osp uze','OSPUZE - Rockband'],['crkd','Blue Guitar - CRKD'],['sunburst','Sunburst - Guitar Hero'],['precision-bass','Fender Precision Bass (basse seulement)']];
-function normalizeGuitarChoice(value){const key=String(value||'').trim().toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ');return key==='ospuze'||key==='osp uze'?'osp uze':key==='crkd'||key==='sunburst'?key:key==='precision bass'?'precision-bass':''}
-const guitarPhotos={'osp uze':'assets/ospuze-rockband.png',crkd:'assets/blue-guitar-crkd.png',sunburst:'assets/sunburst-guitar-hero.png','precision-bass':'assets/precision-bass.png'};
+const guitarNames=[['','Peu importe — je prendrai une guitare restante'],['crkd','Blue Guitar - CRKD'],['sunburst','Sunburst - Guitar Hero'],['precision-bass','Fender Precision Bass (basse seulement)']];
+function normalizeGuitarChoice(value){const key=String(value||'').trim().toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ');return key==='crkd'||key==='sunburst'?key:key==='precision bass'?'precision-bass':''}
+const guitarPhotos={crkd:'assets/blue-guitar-crkd.png',sunburst:'assets/sunburst-guitar-hero.png','precision-bass':'assets/precision-bass.png'};
 function showGuitarPhoto(m,card){
  const img=card.querySelector('[data-guitar-photo]');
  if(!img)return;
