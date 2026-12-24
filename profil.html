@@ -272,26 +272,9 @@ function openPasswordRecovery(userId){
 function message(s,bad=false){$('notice').textContent=s;$('notice').className='notice '+(bad?'error':'ok');}
 function safeName(s){return (s||'').trim();}
 function isRegistered(user){return !!user && user.is_anonymous !== true && user.app_metadata?.provider !== 'anonymous';}
-const metrics={played:'Prestations terminées',parties:'Soirées jouées',stage_minutes:'Minutes sur scène',confirmed_additions:'Ajouts confirmés à la bibliothèque',library_requests:'Demandes de bibliothèque',guitar:'Guitare',bass:'Basse',drums:'Batterie',keys:'Clavier',vocals:'Voix'};
-const groupNames={attendance:'Présence aux soirées',guitar:'Guitare et rythmique',bass:'Basse',drums:'Batterie',keys:'Clavier',vocals:'Voix',stage:'Temps sur scène',library:'Ajouts à la bibliothèque'};
-const titleIcons={guitar:'🎸',bass:'🎸',drums:'🥁',keys:'🎹',vocals:'🎤',attendance:'🌟',stage:'⏱️',library:'🎵'};
-const medalRanks=['wood','bronze','silver','gold','platinum','emerald','diamond','master','grand-master','champion'];
-const medalCategories=new Set(['guitar','rhythm_guitar','bass','drums','keys','vocals']);
-const useCustomMedals=true; // PNG manquants : retour automatique aux icônes d’instrument classiques.
-function medalIconUrl(category,level){
- if(!useCustomMedals||!medalCategories.has(category))return '';
- const rank=Math.max(1,Math.min(10,Number(level)||1));
- return 'assets/medals/'+category+'-'+String(rank).padStart(2,'0')+'-'+medalRanks[rank-1]+'.png';
-}
-// Icônes de secours locales, fournies par Jak. Ne jamais les lire depuis index.html.
-const instrumentIconSources={
- guitar:'assets/medals/guitar-fallback.png',
- rhythm_guitar:'assets/medals/rhythm_guitar-fallback.png',
- bass:'assets/medals/bass-fallback.png',
- drums:'assets/medals/drums-fallback.png',
- keys:'assets/medals/keys-fallback.png',
- vocals:'assets/medals/vocals-fallback.png'
-};
+const metrics={played:'Prestations terminées',parties:'Soirées jouées',initiated_songs:'Chansons initiées',confirmed_additions:'Ajouts confirmés à la bibliothèque',library_requests:'Demandes de bibliothèque'};
+const groupNames={attendance:'Présence aux soirées',initiator:'Initiation des chansons',library:'Ajouts à la bibliothèque'};
+const titleIcons={attendance:'🌟',initiator:'🎤',library:'🎵'};
 const roleTitles=[{code:'role_admin',label:'✪ Admin',category:'secret',metric:'owner_only',threshold:1,sort_order:1},{code:'role_mc',label:'🎙 MC',category:'secret',metric:'owner_only',threshold:1,sort_order:2}];
 const supportRanks=[['bronze','Bronze',1],['silver','Argent',5],['gold','Or',10],['platinum','Platine',20],['emerald','Émeraude',50],['diamond','Diamant',80],['master','Maître',100],['grand_master','Grand maître',250],['champion','Champion',500]];
 const specialDescriptions={role_admin:'Titre exclusif réservé au propriétaire de YARG.',role_mc:'Titre réservé aux MC autorisés à gérer la soirée.',vieille_garde:'Vous étiez là au tout début.',initie:'Effet permanent : débute chaque soirée à −1 pt pour donner la priorité à ta première chanson.'};
@@ -349,7 +332,7 @@ async function fetchStats(){
  pendingUnlocks.push(...[...new Set(newly)].filter(code=>names.has(code)&&!pendingUnlocks.includes(code)));
 }
 
-function renderStats(){const list=['played','parties','stage_minutes','guitar','bass','drums','keys','vocals','confirmed_additions','library_requests'];$('stats').replaceChildren();for(const metric of list){const box=document.createElement('div');box.className='stat';const strong=document.createElement('strong');strong.textContent=String(state.progress[metric]||0);const label=document.createElement('span');label.textContent=metrics[metric];box.append(strong,label);$('stats').append(box)}}
+function renderStats(){const list=['played','parties','initiated_songs','confirmed_additions','library_requests'];$('stats').replaceChildren();for(const metric of list){const box=document.createElement('div');box.className='stat';const strong=document.createElement('strong');strong.textContent=String(state.progress[metric]||0);const label=document.createElement('span');label.textContent=metrics[metric];box.append(strong,label);$('stats').append(box)}}
 function titleNode(tag,className,text){
  const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;
 }
@@ -368,7 +351,6 @@ function renderTitles(){
  const parent=$('titles');parent.replaceChildren();
  const specials=titleNode('section');
  specials.append(titleNode('h3','sectionlabel','Titres spéciaux'));
- 
  const specialGrid=titleNode('div','yarg-special-grid');
  const init=titleNode('div','yarg-special');
  init.append(titleNode('strong','','✦ Initié'+(state.initie?' ✓':' 🔒')));
@@ -382,6 +364,7 @@ function renderTitles(){
   box.append(titleEquipButton(t));specialGrid.append(box);
  }
  specials.append(specialGrid);parent.append(specials);
+
  // Mécénat : compteur saisi uniquement par l'hôte, jamais lié à la progression automatique.
  const achieved=supportRanks.filter(rank=>state.supportAmount>=rank[2]);
  const rankNow=achieved[achieved.length-1];
@@ -423,34 +406,15 @@ function renderTitles(){
  const grid=titleNode('div','yarg-title-grid');
  for(const tiers of groups.values()){
   tiers.sort((a,b)=>Number(a.threshold||0)-Number(b.threshold||0)||Number(a.sort_order||0)-Number(b.sort_order||0));
-  // Preserve upper ranks (Maître, Grand maître, Champion) for every achievement category.
   const earned=tiers.filter(t=>state.unlocked.has(t.code)&&titleProgress(t).value>=Number(t.threshold||1));
   const current=earned[earned.length-1],next=tiers.find(t=>!earned.includes(t));
   const category=tiers[0].category;
-  const card=titleNode('div','yarg-tier-card'+(current?' equipped':''));
   const progress=titleProgress(next||current||tiers[0]);
-  const medalLevel=current?tiers.indexOf(current)+1:1;
-  const isStagePillar=/pilier de la scène/i.test(current?.label||'');
-  const medalSrc=isStagePillar?'':medalIconUrl(category,medalLevel);
-  const ring=titleNode('div','yarg-tier-ring'+(medalSrc?' has-medal':'')+(!current?' is-unearned':''));ring.style.setProperty('--value',String(progress.pct));
+  const card=titleNode('div','yarg-tier-card'+(current?' equipped':''));
+  const ring=titleNode('div','yarg-tier-ring'+(!current?' is-unearned':''));
+  ring.style.setProperty('--value',String(progress.pct));
   const inside=titleNode('div','yarg-tier-inner');
-  const icon=titleNode('span','yarg-tier-icon');
-  if(medalSrc && category==='guitar'){
-   const duo=titleNode('span','yarg-guitar-medal-duo');
-   for(const artwork of ['guitar','rhythm_guitar']){
-    const img=document.createElement('img');img.alt='';img.className='yarg-rank-medal';
-    img.src=medalIconUrl(artwork,medalLevel);
-    img.onerror=()=>{img.onerror=null;img.src=instrumentIconSources[artwork]};
-    duo.append(img);
-   }
-   icon.append(duo);
-  }else if(medalSrc){
-   const img=document.createElement('img');img.alt='';img.className='yarg-rank-medal';img.src=medalSrc;
-   img.onerror=()=>{ring.classList.remove('has-medal','is-unearned');img.remove();if(instrumentIconSources[category]){const fallback=document.createElement('img');fallback.alt='';fallback.src=instrumentIconSources[category];fallback.onerror=()=>{fallback.remove();icon.textContent=titleIcons[category]||'🏆'};icon.append(fallback)}else icon.textContent=isStagePillar?'🤘':(titleIcons[category]||'🏆')};
-   icon.append(img);
-  }else if(instrumentIconSources[category]){const img=document.createElement('img');img.alt='';img.src=instrumentIconSources[category];img.onerror=()=>{img.remove();icon.textContent=titleIcons[category]||'🏆'};icon.append(img)}
-  else icon.textContent=isStagePillar?'🤘':(titleIcons[category]||'🏆');
-  inside.append(icon);
+  inside.append(titleNode('span','yarg-tier-icon',titleIcons[category]||'🏆'));
   inside.append(titleNode('span','yarg-tier-count',Math.min(progress.value,progress.goal)+'/'+progress.goal));
   ring.append(inside);card.append(ring);
   const copy=titleNode('div','tier-copy');
