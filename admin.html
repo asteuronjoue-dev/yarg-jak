@@ -1222,15 +1222,9 @@ function libraryRequestVisible(item){
 }
 const creditMetrics=[
  ["parties","Soirées antérieures","Titres de présence"],
- ["played","Chansons terminées","Statistique uniquement : pas de titre pour ce total"],
- ["guitar","Guitare / Rythmique","Médailles de guitare"],
- ["bass","Basse","Médailles de basse"],
- ["drums","Batterie","Médailles de batterie"],
- ["keys","Clavier","Médailles de clavier"],
- ["vocals","Voix","Médailles de voix"],
- ["stage_minutes","Minutes sur scène","Titres de temps sur scène"],
- ["confirmed_additions","Chansons confirmées et ajoutées","Titres de demandes spéciales"],
- ["library_requests","Demandes de chansons soumises","Statistique uniquement : ne débloque pas les titres de demandes spéciales"]
+ ["played","Chansons terminées","Statistique de participation"],
+ ["confirmed_additions","Chansons confirmées et ajoutées","Titres de bibliothèque"],
+ ["library_requests","Demandes de chansons soumises","Statistique uniquement : ne débloque pas les titres"]
 ];
 // Destruction des archives : RPC propriétaire, transaction atomique et confirmation du nom.
 let ownerSessionsBusy=false;
@@ -1312,7 +1306,7 @@ function drawOwner(){
   const oldGuard=ownerData.oldGuard.includes(p.user_id);
   const titleChoices=ownerData.titles.filter(t=>t.code!=='vieille_garde'||oldGuard);
   const deleteAccount=p.is_owner||!p.email?'':`<div class="actions"><button type="button" class="danger" data-delete-rockstar="${esc(p.user_id)}">Supprimer le compte</button></div>`;
-  return `<details class="owner-item owner-rockstar-details" data-rockstar-id="${esc(p.user_id)}" ${expandedOwnerRockstars.has(String(p.user_id))?'open':''}><summary><strong>${esc(p.rockstar_name)}</strong></summary><div class="owner-rockstar-body"><div class="owner-item-fields"><label>Privilège Initié<select data-initie-for="${esc(p.user_id)}">${ownerSelect([['auto','Automatique'],['yes','Accorder'],['no','Retirer']],p.manual_initie===true?'yes':p.manual_initie===false?'no':'auto')}</select></label><label>Titre affiché<select data-title-for="${esc(p.user_id)}">${ownerSelect([['','Aucun'],...titleChoices.map(t=>[t.code,t.label])],p.equipped_title||'')}</select></label></div><label class="old-guard-choice"><input type="checkbox" data-old-guard-for="${esc(p.user_id)}" ${oldGuard?'checked':''}> 🏅 La Vieille Garde — titre secret (ancien du setup)</label><details class="legacy-details"><summary>Crédits historiques d’exploits</summary><p class="help">Ajoute les participations de soirées antérieures non comptées automatiquement (y compris la dernière soirée si aucune performance n’a été enregistrée). Ne crédite pas deux fois une même présence. Chaque valeur est un supplément aux statistiques réelles, pas leur total. Les crédits de demandes soumises et de chansons terminées changent les statistiques, pas les titres. Les titres se débloquent à la prochaine visite du profil.</p><div class="legacy-grid">${metrics}</div></details>${deleteAccount}</div></details>`;
+  return `<details class="owner-item owner-rockstar-details" data-rockstar-id="${esc(p.user_id)}" ${expandedOwnerRockstars.has(String(p.user_id))?'open':''}><summary><strong>${esc(p.rockstar_name)}</strong></summary><div class="owner-rockstar-body"><div class="owner-item-fields"><label>Privilège Initié<select data-initie-for="${esc(p.user_id)}">${ownerSelect([['auto','Automatique'],['yes','Accorder'],['no','Retirer']],p.manual_initie===true?'yes':p.manual_initie===false?'no':'auto')}</select></label><label>Titre affiché<select data-title-for="${esc(p.user_id)}">${ownerSelect([['','Aucun'],...titleChoices.map(t=>[t.code,t.label])],p.equipped_title||'')}</select></label></div><label class="old-guard-choice"><input type="checkbox" data-old-guard-for="${esc(p.user_id)}" ${oldGuard?'checked':''}> ✨ UwU — titre secret (ancien du setup)</label><details class="legacy-details"><summary>Crédits historiques d’exploits</summary><p class="help">Ajoute les participations de soirées antérieures non comptées automatiquement (y compris la dernière soirée si aucune performance n’a été enregistrée). Ne crédite pas deux fois une même présence. Chaque valeur est un supplément aux statistiques réelles, pas leur total. Les crédits de demandes soumises et de chansons terminées changent les statistiques, pas les titres. Les titres se débloquent à la prochaine visite du profil.</p><div class="legacy-grid">${metrics}</div></details>${deleteAccount}</div></details>`;
  }).join(''):'<p class="muted">Aucun profil Rockstar inscrit.</p>';
  const pending=ownerData.library.filter(l=>!l.archived_at&&l.status==='pending').length;
  const badge=$('owner-library-pending');
@@ -1411,9 +1405,9 @@ document.addEventListener('submit',async e=>{
 });
 document.addEventListener('change',async e=>{
  const box=e.target.closest('[data-old-guard-for]');if(!box)return;
- if(!confirm(box.checked?'Attribuer le titre secret La Vieille Garde ?':'Retirer le titre secret La Vieille Garde ?')){box.checked=!box.checked;return;}
+ if(!confirm(box.checked?'Attribuer le titre secret UwU ?':'Retirer le titre secret UwU ?')){box.checked=!box.checked;return;}
  box.disabled=true;
- try{const {error}=await sb.rpc('yarg_owner_set_old_guard',{p_user_id:box.dataset.oldGuardFor,p_awarded:box.checked});if(error)throw error;notice('Titre secret mis à jour.');await loadOwner();}
+ try{const {error}=await sb.rpc('yarg_owner_set_old_guard',{p_user_id:box.dataset.oldGuardFor,p_awarded:box.checked});if(error)throw error;notice('Titre secret UwU mis à jour.');await loadOwner();}
  catch(err){notice('Modification refusée : '+err.message,true);await loadOwner()}
  finally{box.disabled=false}
 });
