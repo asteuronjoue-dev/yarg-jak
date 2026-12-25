@@ -439,12 +439,7 @@ body.yarg-unified-page{
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=3">
 <meta name="theme-color" content="#101214">
 <style>
-.mc-preflight summary{cursor:pointer;font-weight:800;line-height:1.5}
-.mc-preflight-list{display:grid;gap:10px;margin:16px 0}
-.mc-preflight-list label{display:flex;align-items:flex-start;gap:10px;line-height:1.5;cursor:pointer}
-.mc-preflight-list input{width:20px;height:20px;flex-shrink:0;margin:2px 0;accent-color:var(--teal,#1fc8bd)}
-.mc-preflight-list input:checked+span{color:#acbbc2}
- .mc-push-diagnostics{margin-top:15px;border:1px solid #3b5964;border-radius:11px;background:#17272d;overflow:hidden}
+.mc-push-diagnostics{margin-top:15px;border:1px solid #3b5964;border-radius:11px;background:#17272d;overflow:hidden}
 .mc-push-diagnostics>summary{cursor:pointer;padding:13px 15px;font-weight:800;color:#a9e9df;line-height:1.4}
 .mc-push-diagnostics>summary:focus-visible{outline:2px solid #4ddac9;outline-offset:-3px}
 .mc-push-diagnostics-body{padding:12px 15px 16px;border-top:1px solid #3b5964}
@@ -534,18 +529,6 @@ body.yarg-unified-page{
  </section>
 </section>
 <div id="settings-tab" hidden>
-<details class="card mc-preflight"><summary>Avant de commencer · <span id="mc-preflight-count">0/5 vérifications</span></summary>
-<p class="help">Coche chaque point après l’avoir vérifié. Tes coches sont conservées sur cet appareil pour cette soirée.</p>
-<div class="mc-preflight-list" id="mc-preflight-list">
-<label><input type="checkbox" data-preflight="yarg"><span>YARG est lancé et le catalogue de chansons est chargé.</span></label>
-<label><input type="checkbox" data-preflight="audio"><span>Le son de la musique est testé et le volume est ajusté.</span></label>
-<label><input type="checkbox" data-preflight="instruments"><span>Les guitares, la batterie et le clavier sont connectés et répondent.</span></label>
-<label><input type="checkbox" data-preflight="microphones"><span>Les microphones sont testés et leur volume est ajusté.</span></label>
-<label><input type="checkbox" data-preflight="qr"><span>Le code QR ouvre le catalogue sur un téléphone invité.</span></label>
-</div><p id="mc-preflight-mode" class="help"></p>
-<button type="button" id="mc-preflight-reset" class="quiet small">Décocher les vérifications</button>
-</details>
-
 <section class="card" id="mc-instrument-availability">
  <div class="flex"><div><h2>🎸 Instruments disponibles</h2><p class="help">Active uniquement le matériel que tu apportes à cette soirée. Chaque instrument est géré séparément.</p></div><span id="mc-instrument-save-status" class="muted" role="status">Chargement…</span></div>
  <h3 class="mc-instrument-group">Guitares</h3>
@@ -841,64 +824,6 @@ function renderMcWithdrawals(){
   return `<div class="mc-withdrawal"><strong>❌ ${esc(x.name)}</strong> s’est retiré de <strong>${esc(r?.song_title||'Chanson archivée')}</strong><span class="muted">${esc(when)}</span></div>`;
  }).join('');
 }
-let preflightKey=null;
-function updatePreflightCount(){
- const checks=[...document.querySelectorAll('[data-preflight]')];
- $('mc-preflight-count').textContent=checks.filter(x=>x.checked).length+'/'+checks.length+' vérifications';
-}
-function syncPreflight(){
- const id=snapshot?.settings?.current_session_id||snapshot?.session?.id;
- const key=id?'yarg_mc_preflight_v1_'+id:null;
- if(key!==preflightKey){
-  preflightKey=key;let saved=[];
-  try{const value=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(value))saved=value}catch(e){}
-  document.querySelectorAll('[data-preflight]').forEach(input=>{input.checked=saved.includes(input.dataset.preflight)});
- }
- document.querySelectorAll('[data-preflight]').forEach(input=>input.disabled=!key);
- $('mc-preflight-reset').disabled=!key;
- updatePreflightCount();
- $('mc-preflight-mode').textContent=partyStillOn(snapshot?.settings||{})?'Mode soirée actif : les invités peuvent demander leurs chansons.':'Demandes fermées. Active le Mode soirée ci-dessous quand tu es prêt à accueillir les demandes.';
-}
-function savePreflight(){
- if(!preflightKey)return;
- const checked=[...document.querySelectorAll('[data-preflight]')].filter(x=>x.checked).map(x=>x.dataset.preflight);
- try{localStorage.setItem(preflightKey,JSON.stringify(checked))}catch(e){}
- updatePreflightCount();
-}
-$('mc-preflight-list').addEventListener('change',savePreflight);
-$('mc-preflight-reset').onclick=()=>{
- document.querySelectorAll('[data-preflight]').forEach(input=>input.checked=false);savePreflight();
-};
-
-const mcPartyInstrumentDefaults={guitar_ospuze:true,guitar_sunburst:true,guitar_crkd:true,bass_seafoam:true,bass_offwhite:true,drums:true,keys:true,mic_guitar_hero:true,mic_rock_band:true,mic_konami:true};
-let mcSavingInstrumentAvailability=false;
-function syncPartyInstrumentControls(){
- const available={...mcPartyInstrumentDefaults,...(snapshot?.session?.instruments_available||{})};
- document.querySelectorAll('[data-party-instrument]').forEach(input=>{input.checked=available[input.dataset.partyInstrument]!==false;input.disabled=!snapshot?.session?.is_active||mcSavingInstrumentAvailability;});
- $('mc-instrument-save-status').textContent=snapshot?.session?.is_active?'Enregistré pour cette soirée':'Aucune soirée active';
-}
-async function savePartyInstrumentAvailability(){
- if(mcSavingInstrumentAvailability)return;
- const inputs=[...document.querySelectorAll('[data-party-instrument]')];
- const available={};inputs.forEach(input=>available[input.dataset.partyInstrument]=input.checked);
- mcSavingInstrumentAvailability=true;
- inputs.forEach(input=>input.disabled=true);
- $('mc-instrument-save-status').textContent='Enregistrement…';
- try{
-  const {error}=await sb.rpc('yarg_admin_set_instruments_available',{p_available:available});
-  if(error)throw error;
-  snapshot.session.instruments_available=available;
-  $('mc-instrument-save-status').textContent='Enregistré ✓';
- }catch(error){
-  notice('Disponibilité des instruments non enregistrée : '+(error.message||error),true);
-  syncPartyInstrumentControls();
- }finally{
-  mcSavingInstrumentAvailability=false;
-  inputs.forEach(input=>input.disabled=!snapshot?.session?.is_active);
- }
-}
-document.querySelectorAll('[data-party-instrument]').forEach(input=>input.addEventListener('change',()=>void savePartyInstrumentAvailability()));
-
 function render(){
  const openMemberTools=new Set([...document.querySelectorAll('details[data-mc-tools-request][open]')].map(el=>el.dataset.mcToolsRequest));
  const openHistoryTools=new Set([...document.querySelectorAll('details[data-mc-history-request][open]')].map(el=>el.dataset.mcHistoryRequest));
@@ -906,7 +831,6 @@ function render(){
  renderMcWithdrawals();
  const s=snapshot.settings||{};const session=snapshot.session||{};
  applyAdminPartyMode(s);
- syncPreflight();
  syncPartyInstrumentControls();
  $('session-line').textContent=partyStillOn(s)?'Mode soirée actif : demandes ouvertes':'Demandes fermées · soirée non archivée. Termine-la dans « Soirée » pour l’ajouter au Hall of Fame.';
  const rows=snapshot.requests||[];
