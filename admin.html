@@ -556,16 +556,7 @@ body.yarg-unified-page{
  <p class="help">Les modifications sont enregistrées automatiquement pour la soirée en cours.</p>
 </section>
 <section class="card"><h2>Configuration de la soirée</h2><form id="settings-form"><div class="grid"><label>Nom de la soirée<input id="party-name" maxlength="100" required></label><label>Nom du MC<input id="mc-name" maxlength="60" required></label></div><div class="mode"><input id="party-mode" type="checkbox"><label for="party-mode">Mode soirée actif : accepter les nouvelles demandes</label></div><button class="primary" type="submit">Enregistrer les réglages</button></form><p class="help">Désactiver le Mode soirée ferme les demandes, mais n’archive pas la soirée. Pour la faire apparaître au Hall of Fame, utilise « Terminer et archiver la soirée » ci-dessous.</p></section>
-<section class="card" id="push-health-section"><div class="flex"><h2>Notifications Web Push des Rockstars</h2><button type="button" id="push-health-refresh">Actualiser</button></div><p class="help">Appareils abonnés aux alertes d'invitation, de passage imminent et de prochain passage. Un compte peut avoir plusieurs appareils. Il faut activer les notifications dans Mon profil.</p><div id="push-health-summary" class="muted">Chargement…</div><div id="push-health-list" class="owner-list"></div>
-<details class="mc-push-diagnostics">
- <summary>🛠 Tests et diagnostics des notifications</summary>
- <div class="mc-push-diagnostics-body">
-  <p class="help">Ces contrôles testent <strong>l’appareil où la Régie MC est ouverte</strong>. Le test local vérifie l’affichage par le navigateur, mais ne prouve pas la livraison des notifications depuis Supabase.</p>
-  <div class="actions"><button type="button" id="mc-push-local-test" class="quiet">Tester sur cet appareil</button><button type="button" id="mc-push-receipt-check" class="quiet">Vérifier la réception Web Push</button></div>
-  <p class="help" id="mc-push-diagnostic-status" role="status" aria-live="polite"></p>
- </div>
-</details>
-</section>
+
 <section class="card" id="band-visibility-section"><h2>Comptes Rockstar visibles dans les invitations</h2><p class="help">Décoche les Rockstars absentes de cette soirée. Leurs comptes, invitations déjà envoyées et performances restent intacts. Les choix se réinitialisent à la prochaine soirée.</p><div class="actions" id="band-visibility-bulk" style="margin:0 0 16px"><button type="button" id="band-show-all" class="success">Tout afficher</button><button type="button" id="band-hide-all" class="danger">Tout masquer</button></div><div id="band-visibility-list" class="band-visibility-list"><p class="muted">Chargement des comptes…</p></div><div id="band-visibility-status" class="help" role="status" aria-live="polite"></div></section>
 <section class="card"><h2>Terminer et archiver la soirée</h2><p>Clôture la soirée en cours, conserve son historique et prépare une nouvelle session fermée. Termine ou passe d’abord toute chanson encore sur scène.</p><button type="button" id="archive-party-button" class="danger">⏹ Terminer et archiver la soirée</button><p class="help">Le nom de la soirée se modifie dans « Configuration de la soirée », juste au-dessus.</p></section></div>
 <section id="playlists-tab" hidden>
@@ -579,6 +570,16 @@ body.yarg-unified-page{
 <section id="attendance-tab" hidden class="card"><div class="flex"><div><h2>📍 Présences aux soirées archivées</h2><p class="help">Réservé au propriétaire. Choisis une soirée et indique quels comptes Rockstar étaient présents. Tu peux également corriger la présence des comptes créés après la soirée. La date limite de réclamation reste 24 heures après l’archivage.</p></div><button id="mc-attendance-refresh" type="button" class="quiet small">↻ Actualiser</button></div><label class="mc-attendance-select">Soirée archivées<select id="mc-attendance-session"><option value="">Choisir une soirée…</option></select></label><div id="mc-attendance-list" class="owner-list"></div></section>
 <section id="rockstars-tab" hidden>
  <section class="card"><h2>🔒 Gestion des ROCKSTARS</h2><p class="help">Réservé au propriétaire : privilège Initié, titres et crédits historiques. Les crédits ne modifient jamais la file de cette soirée.</p><div id="owner-players" class="owner-list"></div></section>
+ <section class="card" id="push-health-section"><div class="flex"><h2>Notifications Web Push des Rockstars</h2><button type="button" id="push-health-refresh">Actualiser</button></div><p class="help">Appareils abonnés aux alertes d'invitation, de passage imminent et de prochain passage. Un compte peut avoir plusieurs appareils. Il faut activer les notifications dans Mon profil.</p><div id="push-health-summary" class="muted">Chargement…</div><div id="push-health-list" class="owner-list"></div>
+<details class="mc-push-diagnostics">
+ <summary>🛠 Tests et diagnostics des notifications</summary>
+ <div class="mc-push-diagnostics-body">
+  <p class="help">Ces contrôles testent <strong>l’appareil où la Régie MC est ouverte</strong>. Le test local vérifie l’affichage par le navigateur, mais ne prouve pas la livraison des notifications depuis Supabase.</p>
+  <div class="actions"><button type="button" id="mc-push-local-test" class="quiet">Tester sur cet appareil</button><button type="button" id="mc-push-receipt-check" class="quiet">Vérifier la réception Web Push</button></div>
+  <p class="help" id="mc-push-diagnostic-status" role="status" aria-live="polite"></p>
+ </div>
+</details>
+</section>
 </section>
 <section id="owner-tab" hidden>
  <section class="card">
