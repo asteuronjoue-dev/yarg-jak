@@ -807,7 +807,7 @@ function mcRequestMeta(r){
       <span>⚖️ ${points===null?'—':points>0?'+'+points:points} pts</span></div>
     <div class='mc-request-time'><small>🕒 Heure de la demande</small><strong>${esc(requested)}</strong></div></div>`;
 }
-function row(r,idx){return `<div class="row"><div class="rank">${idx+1}</div><div class="grow"><div class="song">${esc(r.song_title||'Chanson sans titre')}</div><div class="muted">${esc(r.song_artist||'Artiste inconnu')} · ${fmt(r.song_duration_seconds)}${r.band_name?' · '+esc(r.band_name):''}</div>${mcRequestMeta(r)}${people(r)}${mcMemberTools(r)}${mcSongTools(r)}</div><div class="actions"><button class="primary" data-action="start" data-id="${esc(r.id)}">▶ Lancer</button><button data-action="skip" data-id="${esc(r.id)}">Passer</button></div></div>`;}
+function row(r,idx){return `<div class="row"><div class="rank">${idx+1}</div><div class="grow"><div class="song">${esc(r.song_title||'Chanson sans titre')}</div><div class="muted">${esc(r.song_artist||'Artiste inconnu')} · ${fmt(r.song_duration_seconds)}${r.band_name?' · '+esc(r.band_name):''}</div>${mcRequestMeta(r)}${people(r)}${mcMemberTools(r)}${mcSongTools(r)}</div><div class="actions"><button class="primary" data-action="start" data-id="${esc(r.id)}">▶ Lancer</button><button class="success" data-action="complete" data-id="${esc(r.id)}">✓ Terminer directement</button><button data-action="skip" data-id="${esc(r.id)}">Passer</button></div></div>`;}
 function mcSongTools(r){
   return `<details class="mc-song-tools"><summary>🎵 Changer pour la chanson réellement jouée</summary>
     <form data-mc-song-edit="${esc(r.id)}" class="mc-song-edit"><label>Rechercher une chanson du catalogue<input type="search" data-mc-song-search placeholder="Titre ou artiste…" autocomplete="off"></label>
@@ -1144,7 +1144,7 @@ $('archive-party-button').onclick=async()=>{
  finally{busy=false;await load()}
 };
 async function action(id,name){
- const messages={start:'Lancer cette chanson ?',complete:'Marquer cette chanson comme terminée ?',skip:'Passer cette chanson sans créditer les rockstars ?',reactivate:'Remettre cette chanson en attente ? Si elle était terminée, ses points et statistiques seront annulés automatiquement.'};
+ const messages={start:'Lancer cette chanson ?',complete:'Marquer cette chanson comme terminée sans la lancer sur scène ?',skip:'Passer cette chanson sans créditer les rockstars ?',reactivate:'Remettre cette chanson en attente ? Si elle était terminée, ses points et statistiques seront annulés automatiquement.'};
  if(!confirm(messages[name]||'Confirmer ?'))return;
  busy=true;try{const {error}=await sb.rpc('yarg_admin_performance_action',{p_request_id:id,p_action:name});if(error)throw error;notice('Action enregistrée.');busy=false;await load();}catch(e){busy=false;notice(e.message,true)}
 }
