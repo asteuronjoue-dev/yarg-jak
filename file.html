@@ -627,12 +627,6 @@ const BAND_TOKEN_KEY='yarg_band_secret_v1';
 function myBandToken(){let t=localStorage.getItem(BAND_TOKEN_KEY);if(!t){t=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem(BAND_TOKEN_KEY,t)}return t}
 let scoreRows=[];let managing=null;let myAccountMemberIds=new Set();let myRockstarName='';let myAuthId='';let equippedTitles=new Map();
 
-let let performerAchievements=new Map();
-let collectionTrigger=null;
-const medalNames=['En bois','Bronze','Argent','Or','Platine','Émeraude','Diamant','Maître','Grand Maître','Champion'];
-const medalSlugs=['wood','bronze','silver','gold','platinum','emerald','diamond','master','grand-master','champion'];
-const medalThresholds=[1,5,15,25,40,60,90,120,150,200];
-const medalCategories=[['guitar','Guitare'],['bass','Basse'],['drums','Batterie'],['keys','Clavier'],['vocals','Voix']];
 function instrumentIconMarkup(instrument,microphone){
  const category=(['guitar','rhythm_guitar'].includes(instrument)?'guitar':['drums','drums_4lane','pro_drums'].includes(instrument)?'drums':['keys','pro_keys'].includes(instrument)?'keys':['bass','vocals'].includes(instrument)?instrument:(microphone?'vocals':''));
  if(!category)return '';
