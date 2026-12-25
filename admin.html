@@ -187,12 +187,6 @@ body.party-mode #admin-party-heading{background:linear-gradient(90deg,#ff355e,#f
 .mc-owner-tabs[hidden]{display:none!important}
 .mc-owner-tabs .tab{flex:1 1 auto}
 .mc-owner-prefix{display:flex;align-items:center;white-space:nowrap;padding:10px;color:#f7dca8;font-size:.77rem;font-weight:900;letter-spacing:.045em}
-.mc-attendance-select{display:grid;gap:6px;max-width:600px}
-.mc-attendance-select select{padding:12px;border-radius:9px;background:#10191d;color:#fff;border:1px solid #56727a}
-.mc-attendance-person{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#1d2b30;border:1px solid #435962;border-radius:10px;padding:11px 13px}
-.mc-attendance-person input{width:20px;height:20px;accent-color:#25d6cc}
-.mc-attendance-person strong{flex:1}
-.mc-attendance-person small{color:#b9c9ce}
 @media(max-width:700px){.mc-owner-tabs{gap:4px}.mc-owner-prefix{flex-basis:100%;padding:3px 8px}.mc-owner-tabs .tab{flex:1 1 120px}}
 
 /* Historique : deux panneaux distincts et classement MC discret. */
@@ -471,7 +465,7 @@ body.yarg-unified-page{
 <section id="app" hidden>
 <div id="session-line" class="yarg-party-mode-line" role="status">Mode soirée inactif : demandes fermées</div>
 <div class="tabs" role="tablist" aria-label="Outils de la régie MC"><button class="tab" data-tab="scene" aria-selected="true">🎤 Scène</button><button class="tab" data-tab="history" aria-selected="false">📜 Historique</button><button class="tab" data-tab="settings" aria-selected="false">🎉 Soirée</button><button class="tab" data-tab="playlists" aria-selected="false">🎶 Playlists</button><button class="tab" data-tab="feedback" aria-selected="false">💬 Commentaires</button></div>
-<div class="tabs mc-owner-tabs" id="mc-owner-tabs" role="tablist" aria-label="Administration du propriétaire" hidden><span class="mc-owner-prefix">🔒 PROPRIÉTAIRE</span><button class="tab" id="rockstars-tab-button" data-tab="rockstars" aria-selected="false" hidden>⭐ Rockstars</button><button class="tab" id="attendance-tab-button" data-tab="attendance" aria-selected="false" hidden>📍 Présences archivées</button><button class="tab" id="owner-tab-button" data-tab="owner" aria-selected="false" hidden>⚙️ Administration</button></div>
+<div class="tabs mc-owner-tabs" id="mc-owner-tabs" role="tablist" aria-label="Administration du propriétaire" hidden><span class="mc-owner-prefix">🔒 PROPRIÉTAIRE</span><button class="tab" id="rockstars-tab-button" data-tab="rockstars" aria-selected="false" hidden>⭐ Rockstars</button><button class="tab" id="owner-tab-button" data-tab="owner" aria-selected="false" hidden>⚙️ Administration</button></div>
 <div id="scene-tab"><div class="stats"><div class="stat"><b id="total-done">0</b><small>Chansons terminées</small></div><div class="stat"><b id="total-waiting">0</b><small>Demandes en attente</small></div><div class="stat"><b id="mc-active-players">—/—</b><small>Joueurs actifs</small></div></div>
 <details id="mc-score-details" class="history-score-details"><summary>🏆 Classement des Rockstars · points de la soirée</summary>
 <div class="history-score-body">
@@ -565,7 +559,6 @@ body.yarg-unified-page{
     <div id="admin-playlists" class="owner-list"></div>
   </section>
 </section>
-<section id="attendance-tab" hidden class="card"><div class="flex"><div><h2>📍 Présences aux soirées archivées</h2><p class="help">Réservé au propriétaire. Choisis une soirée et indique quels comptes Rockstar étaient présents. Tu peux également corriger la présence des comptes créés après la soirée. La date limite de réclamation reste 24 heures après l’archivage.</p></div><button id="mc-attendance-refresh" type="button" class="quiet small">↻ Actualiser</button></div><label class="mc-attendance-select">Soirée archivées<select id="mc-attendance-session"><option value="">Choisir une soirée…</option></select></label><div id="mc-attendance-list" class="owner-list"></div></section>
 <section id="rockstars-tab" hidden>
  <section class="card"><h2>🔒 Gestion des ROCKSTARS</h2><p class="help">Réservé au propriétaire : privilège Initié, titres et crédits historiques. Les crédits ne modifient jamais la file de cette soirée.</p><div id="owner-players" class="owner-list"></div></section>
  <section class="card" id="push-health-section"><div class="flex"><h2>Notifications Web Push des Rockstars</h2><button type="button" id="push-health-refresh">Actualiser</button></div><p class="help">Appareils abonnés aux alertes d'invitation, de passage imminent et de prochain passage. Un compte peut avoir plusieurs appareils. Il faut activer les notifications dans Mon profil.</p><div id="push-health-summary" class="muted">Chargement…</div><div id="push-health-list" class="owner-list"></div>
@@ -1137,50 +1130,9 @@ document.querySelectorAll('button[data-tab]').forEach(b=>b.onclick=()=>{
  }
  if(b.dataset.tab==='settings'){void loadBandVisibility();void loadPushHealth();}
  if(b.dataset.tab==='feedback')void loadMcFeedback();
- if(b.dataset.tab==='attendance')void loadArchiveAttendanceSessions();
 });
 
 
-let mcAttendanceBusy=false;
-const mcArchiveDate=s=>s?new Date(s).toLocaleString('fr-CA',{dateStyle:'medium',timeStyle:'short'}):'—';
-async function loadArchiveAttendanceSessions(){
- if(mcAttendanceBusy)return;
- mcAttendanceBusy=true;
- const select=$('mc-attendance-session'),host=$('mc-attendance-list');
- try{
-  const current=select.value;
-  const {data,error}=await sb.rpc('yarg_owner_archive_attendance_sessions');if(error)throw error;
-  select.innerHTML='<option value="">Choisir une soirée…</option>'+(data||[]).map(s=>`<option value="${esc(s.id)}">${esc(s.name)} · ${esc(mcArchiveDate(s.ended_at))}</option>`).join('');
-  select.value=(data||[]).some(s=>s.id===current)?current:(data?.[0]?.id||'');
-  host.innerHTML='';
- }catch(e){host.textContent='Erreur : '+(e.message||e)}
- finally{mcAttendanceBusy=false}
- if(select.value)void loadArchiveAttendancePlayers();
-}
-async function loadArchiveAttendancePlayers(){
- const session=$('mc-attendance-session').value,host=$('mc-attendance-list');
- if(!session){host.textContent='Sélectionne une soirée.';return;}
- host.innerHTML='<p class="help">Chargement des comptes…</p>';
- try{
-  const {data,error}=await sb.rpc('yarg_owner_archive_attendance_players',{p_session_id:session});if(error)throw error;
-  host.innerHTML=(data||[]).length?(data||[]).map(p=>`<label class="mc-attendance-person"><input type="checkbox" data-attendance-user="${esc(p.user_id)}" ${p.present?'checked':''}>
-   <strong>${esc(p.name)}</strong><small>${p.source==='manual'?'Présence vérifiée par le propriétaire':p.source==='recorded'?'Détecté dans les prestations':'Non marqué présent'}</small></label>`).join(''):'<p class="help">Aucun compte Rockstar.</p>';
- }catch(e){host.textContent='Erreur : '+(e.message||e)}
-}
-$('mc-attendance-refresh').addEventListener('click',()=>void loadArchiveAttendanceSessions());
-$('mc-attendance-session').addEventListener('change',()=>void loadArchiveAttendancePlayers());
-$('mc-attendance-list').addEventListener('change',async e=>{
- const checkbox=e.target.closest('[data-attendance-user]');if(!checkbox)return;
- const present=checkbox.checked;checkbox.disabled=true;
- try{
-  const {error}=await sb.rpc('yarg_owner_set_archive_attendance',{
-   p_session_id:$('mc-attendance-session').value,
-   p_user_id:checkbox.dataset.attendanceUser,p_present:present
-  });if(error)throw error;
-  notice(present?'Présence confirmée.':'Absence enregistrée.');
-  await loadArchiveAttendancePlayers();
- }catch(err){checkbox.checked=!present;checkbox.disabled=false;notice('Présence non enregistrée : '+(err.message||err),true)}
-});
 
 $('settings-form').onsubmit=async e=>{e.preventDefault();busy=true;try{const {error}=await sb.rpc('yarg_admin_save_settings',{p_name:$('party-name').value.trim(),p_mc:$('mc-name').value.trim(),p_party_mode:$('party-mode').checked});if(error)throw error;notice('Réglages enregistrés.');hasLoadedSettings=false;busy=false;await load();}catch(e){busy=false;notice(e.message,true)}};
 
@@ -1692,6 +1644,6 @@ document.addEventListener('submit',async e=>{
  if(!confirm('Remplacer le titre enregistré par « '+form.elements.song_title.value+' » ? Les points seront recalculés avec la durée réelle.'))return;
  await mcChange('yarg_mc_change_song',{p_request_id:form.dataset.mcSongEdit,p_song_id:songId,p_title:form.elements.song_title.value,p_artist:form.elements.song_artist.value,p_duration_seconds:Number(form.elements.duration.value)});
 });
-async function init(){try{const {data,error}=await sb.auth.getUser();if(error||!data?.user){$('auth').hidden=false;return;}const {data:allowed,error:checkError}=await sb.rpc('yarg_admin_whoami');if(checkError)throw checkError;if(!allowed){$('forbidden').hidden=false;return;}document.querySelectorAll('.yarg-navigation a[href="admin.html"]').forEach(a=>a.hidden=false);const {data:isOwner,error:ownerError}=await sb.rpc('yarg_owner_whoami');if(!ownerError&&isOwner){$('mc-owner-tabs').hidden=false;$('owner-tab-button').hidden=false;$('rockstars-tab-button').hidden=false;$('attendance-tab-button').hidden=false;await loadOwner();await syncMcControls();await loadArchivedSessions()}$('app').hidden=false;await load();await loadMcRockstars();await loadMcPlaylists();setInterval(()=>{if(!document.hidden && $('scene-tab').hidden && $('history-tab').hidden)load()},15000);setInterval(()=>{if(!document.hidden && !$('owner-tab').hidden && ownerData.library.length && !document.querySelector('.owner-library-match[open]'))void loadOwner()},60000);}catch(e){notice('Erreur de connexion : '+e.message,true);$('auth').hidden=false}}
+async function init(){try{const {data,error}=await sb.auth.getUser();if(error||!data?.user){$('auth').hidden=false;return;}const {data:allowed,error:checkError}=await sb.rpc('yarg_admin_whoami');if(checkError)throw checkError;if(!allowed){$('forbidden').hidden=false;return;}document.querySelectorAll('.yarg-navigation a[href="admin.html"]').forEach(a=>a.hidden=false);const {data:isOwner,error:ownerError}=await sb.rpc('yarg_owner_whoami');if(!ownerError&&isOwner){$('mc-owner-tabs').hidden=false;$('owner-tab-button').hidden=false;$('rockstars-tab-button').hidden=false;await loadOwner();await syncMcControls();await loadArchivedSessions()}$('app').hidden=false;await load();await loadMcRockstars();await loadMcPlaylists();setInterval(()=>{if(!document.hidden && $('scene-tab').hidden && $('history-tab').hidden)load()},15000);setInterval(()=>{if(!document.hidden && !$('owner-tab').hidden && ownerData.library.length && !document.querySelector('.owner-library-match[open]'))void loadOwner()},60000);}catch(e){notice('Erreur de connexion : '+e.message,true);$('auth').hidden=false}}
 init();
 </script><script src="yarg-stage-response.js" defer></script><script src="yarg-band-invitations.js" defer></script></body></html>
