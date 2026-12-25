@@ -855,8 +855,8 @@ function render(){
  const s=snapshot.settings||{};const session=snapshot.session||{};
  applyAdminPartyMode(s);
  syncPartyInstrumentControls();
- $('session-line').hidden=!session.is_active;
- if(session.is_active)$('session-line').textContent=partyStillOn(s)?'Mode soirée actif : demandes ouvertes':'Demandes fermées · soirée non archivée. Termine-la dans « Soirée » pour l’ajouter au Hall of Fame.';
+ $('session-line').hidden=!partyStillOn(s);
+ if(partyStillOn(s))$('session-line').textContent='Mode soirée actif : demandes ouvertes';
  const rows=snapshot.requests||[];
 
  const playing=rows.filter(r=>r.status==='playing');
