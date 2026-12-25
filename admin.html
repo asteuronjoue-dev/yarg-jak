@@ -549,9 +549,7 @@ body.yarg-unified-page{
  </div>
  <h3 class="mc-instrument-group">Microphones</h3>
  <div class="mc-instrument-grid">
-  <label class="mc-instrument-card"><span class="mc-instrument-placeholder" aria-hidden="true">🎤</span><span><strong>Guitar Hero</strong><small>Microphone</small><span class="mc-instrument-toggle"><input type="checkbox" data-party-instrument="mic_guitar_hero"> Disponible</span></span></label>
-  <label class="mc-instrument-card"><span class="mc-instrument-placeholder" aria-hidden="true">🎤</span><span><strong>Rock Band</strong><small>Microphone</small><span class="mc-instrument-toggle"><input type="checkbox" data-party-instrument="mic_rock_band"> Disponible</span></span></label>
-  <label class="mc-instrument-card"><span class="mc-instrument-placeholder" aria-hidden="true">🎤</span><span><strong>Konami</strong><small>Microphone</small><span class="mc-instrument-toggle"><input type="checkbox" data-party-instrument="mic_konami"> Disponible</span></span></label>
+  <label class="mc-instrument-card"><span class="mc-instrument-placeholder" aria-hidden="true">🎤</span><span><strong>Microphones</strong><small>Tous les modèles sont interchangeables</small><span class="mc-instrument-toggle"><input type="number" data-party-mic-count min="0" max="10" step="1" value="3" inputmode="numeric" style="width:64px"> disponibles</span></span></label>
  </div>
  <p class="help">Les modifications sont enregistrées automatiquement pour la soirée en cours.</p>
 </section>
@@ -831,27 +829,31 @@ function syncPartyInstrumentControls(){
   const key=input.dataset.partyInstrument;
   input.checked=typeof available[key]==='boolean'?available[key]:true;
  });
+ const micCount=document.querySelector('[data-party-mic-count]');
+ if(micCount)micCount.value=String(Number.isInteger(Number(available.mic_count))?Math.max(0,Math.min(10,Number(available.mic_count))):3);
 }
 let partyInstrumentSaveBusy=false;
-document.querySelectorAll('[data-party-instrument]').forEach(input=>{
- input.addEventListener('change',async()=>{
-  if(partyInstrumentSaveBusy)return;
-  const status=$('mc-instrument-save-status');
-  const available={};
-  document.querySelectorAll('[data-party-instrument]').forEach(control=>{available[control.dataset.partyInstrument]=control.checked;});
-  partyInstrumentSaveBusy=true;
-  if(status)status.textContent='Enregistrement…';
-  try{
-   const {error}=await sb.rpc('yarg_admin_set_instruments_available',{p_available:available});
-   if(error)throw error;
-   if(status)status.textContent='Enregistré';
-  }catch(err){
-   if(status)status.textContent='Erreur d’enregistrement';
-   console.error('Impossible d’enregistrer les instruments disponibles :',err);
-   if(snapshot)syncPartyInstrumentControls();
-  }finally{partyInstrumentSaveBusy=false;}
- });
-});
+async function savePartyInstrumentControls(){
+ if(partyInstrumentSaveBusy)return;
+ const status=$('mc-instrument-save-status');
+ const available={};
+ document.querySelectorAll('[data-party-instrument]').forEach(control=>{available[control.dataset.partyInstrument]=control.checked;});
+ const micCount=document.querySelector('[data-party-mic-count]');
+ available.mic_count=Math.max(0,Math.min(10,Math.floor(Number(micCount?.value)||0)));
+ partyInstrumentSaveBusy=true;
+ if(status)status.textContent='Enregistrement…';
+ try{
+  const {error}=await sb.rpc('yarg_admin_set_instruments_available',{p_available:available});
+  if(error)throw error;
+  if(status)status.textContent='Enregistré';
+ }catch(err){
+  if(status)status.textContent='Erreur d’enregistrement';
+  console.error('Impossible d’enregistrer les instruments disponibles :',err);
+  if(snapshot)syncPartyInstrumentControls();
+ }finally{partyInstrumentSaveBusy=false;}
+}
+document.querySelectorAll('[data-party-instrument]').forEach(input=>input.addEventListener('change',savePartyInstrumentControls));
+document.querySelector('[data-party-mic-count]')?.addEventListener('change',savePartyInstrumentControls);
 function render(){
  const openMemberTools=new Set([...document.querySelectorAll('details[data-mc-tools-request][open]')].map(el=>el.dataset.mcToolsRequest));
  const openHistoryTools=new Set([...document.querySelectorAll('details[data-mc-history-request][open]')].map(el=>el.dataset.mcHistoryRequest));
