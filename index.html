@@ -2191,7 +2191,7 @@ document.getElementById('yarg-tips-index').hidden=catalogWelcomeDismissed(CATALO
               img.onerror=()=>{i++;if(i<paths.length)img.src=paths[i];else{img.remove();btn.classList.remove('has-art')}};
               emblem.appendChild(img);img.src=paths[0];
             }
-            btn.addEventListener('click',onClick);playlistCardsGrid.appendChild(btn);
+            btn.addEventListener('click',()=>{onClick();const menu=btn.closest('details');if(menu)menu.open=false;});playlistCardsGrid.appendChild(btn);
           }
           addCard('Mes Favoris',signedInRockstar?'Mes chansons préférées':'Connexion Rockstar requise','mes-favoris.webp',state.favoritesOnly,()=>{if(!signedInRockstar){location.href='profil.html';return}favFilterButton.click()},true);
           const playlistSort=p=>{
