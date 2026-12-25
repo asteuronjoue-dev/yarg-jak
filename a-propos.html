@@ -126,13 +126,7 @@ main.wrap{padding:27px 0 70px}h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 8
 .guide-diff th,.guide-diff td{border:1px solid #415c65;padding:9px 10px;text-align:left;vertical-align:top}
 .guide-diff th{background:#234148}
 .guide-diff tbody tr:nth-child(even){background:#1b2c33}
-.guide-medals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-top:16px}
-.guide-medal{display:flex;min-width:0;align-items:center;flex-direction:column;text-align:center;gap:4px;background:#223239;border:1px solid #4b626d;border-radius:12px;padding:12px 5px;line-height:1.2}
-.guide-medal img{width:min(100%,92px);height:82px;object-fit:contain}
-.guide-medal strong{font-size:.87rem;overflow-wrap:anywhere}
-.guide-medal small{color:#c0d1d7;font-size:.78rem}
 .guide-tip{margin:12px 0;padding:11px 14px;border-left:3px solid #7be3d5;background:#1d3438;border-radius:7px}
-@media(max-width:780px){.guide-medals{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:540px){
  .guide-card-grid{grid-template-columns:1fr;gap:8px}
  .guide-icon-card{display:grid;grid-template-columns:62px minmax(0,1fr);gap:3px 12px;align-items:start}
@@ -143,8 +137,6 @@ main.wrap{padding:27px 0 70px}h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 8
  .guide-summary-icons.is-multiple img{width:28px;height:28px}
  .guide-section>summary{gap:8px;font-size:.94rem;padding:12px}
  .guide-section-body{padding:13px 12px}
- .guide-medals{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .guide-medal img{height:80px}
 }
 </style>
 </head>
@@ -180,7 +172,7 @@ main.wrap{padding:27px 0 70px}h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 8
    <li><strong>Rejoins une chanson déjà demandée.</strong> Consulte la <a href="file.html">File de la soirée</a>. Si une prestation a des places libres, tu peux rejoindre le groupe à l’instrument qui t’intéresse. Il n’est pas nécessaire de faire une nouvelle demande pour cette chanson.</li>
    <li><strong>Consulte ton tour.</strong> La file affiche l’ordre prévu et les heures approximatives. L’ordre peut changer avec les nouveaux groupes et les règles d’équité. Le MC reste responsable du déroulement de la soirée.</li>
    <li><strong>Pas encore prêt?</strong> Si tu participes avec ton compte Rockstar, utilise le bouton « Pas prêt » dans la file pour suspendre temporairement tes prestations à venir. Tu peux aussi activer les notifications pour être averti à l’approche de ton tour.</li>
-   <li><strong>Ton <a href="profil.html">profil Rockstar</a> est optionnel.</strong> Créer un compte permet notamment de conserver tes favoris, de retrouver tes participations et de débloquer des titres ou médailles.</li>
+   <li><strong>Ton <a href="profil.html">profil Rockstar</a> est optionnel.</strong> Créer un compte permet notamment de conserver tes favoris, de retrouver tes participations et de débloquer des titres.</li>
    <li><strong>Une chanson manque au catalogue?</strong> Tu peux en demander l’ajout avec le bouton plus bas sur cette page. Il s’agit d’une suggestion pour enrichir la bibliothèque, et non d’une demande pour jouer immédiatement.</li>
   </ol>
   <p>Ce tutoriel est une <strong>version brouillon</strong> : certains détails pourront changer au fil de l’évolution du site.</p>
@@ -309,26 +301,7 @@ main.wrap{padding:27px 0 70px}h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 8
     </div>
    </details>
 
-   <details class="guide-section" id="guide-medals">
-    <summary><span class="guide-summary-icons"><img src="assets/medals/keys-10-champion.png" alt=""></span><span>Les médailles — Tous les rangs du clavier</span></summary>
-    <div class="guide-section-body">
-     <p>Le site récompense tes <strong>prestations avec chaque instrument</strong>. Voici les dix médailles possibles pour le <strong>clavier</strong>, présentées dans l'ordre. Les chiffres indiquent le nombre total de prestations requises avec cet instrument.</p>
-     <div class="guide-medals">
-      <div class="guide-medal"><img loading="lazy" src="assets/medals/keys-01-wood.png" alt="Médaille Clavier — En bois"><strong>En bois</strong><small>1 prestation</small></div>
-<div class="guide-medal"><img loading="lazy" src="assets/medals/keys-02-bronze.png" alt="Médaille Clavier — Bronze"><strong>Bronze</strong><small>5 prestations</small></div>
-<div class="guide-medal"><img loading="lazy" src="assets/medals/keys-03-silver.png" alt="Médaille Clavier — Argent"><strong>Argent</strong><small>15 prestations</small></div>
-<div class="guide-medal"><img loading="lazy" src="assets/medals/keys-04-gold.png" alt="Médaille Clavier — Or"><strong>Or</strong><small>25 prestations</small></div>
-<div class="guide-medal"><img loading="lazy" src="assets/medals/keys-05-platinum.png" alt="Médaille Clavier — Platine"><strong>Platine</strong><small>40 prestations</small></div>
-<div class="guide-medal"><img loading="lazy" src="assets/medals/keys-06-emerald.png" alt="Médaille Clavier — Émeraude"><strong>Émeraude</strong><small>60 prestations</small></div>
-<div class="guide-medal"><img loading="lazy" src="assets/medals/keys-07-diamond.png" alt="Médaille Clavier — Diamant"><strong>Diamant</strong><small>90 prestations</small></div>
-<div class="guide-medal"><img loading="lazy" src="assets/medals/keys-08-master.png" alt="Médaille Clavier — Maître"><strong>Maître</strong><small>120 prestations</small></div>
-<div class="guide-medal"><img loading="lazy" src="assets/medals/keys-09-grand-master.png" alt="Médaille Clavier — Grand Maître"><strong>Grand Maître</strong><small>150 prestations</small></div>
-<div class="guide-medal"><img loading="lazy" src="assets/medals/keys-10-champion.png" alt="Médaille Clavier — Champion"><strong>Champion</strong><small>200 prestations</small></div>
-     </div>
-     <p class="guide-tip"><strong>Pas seulement pour le clavier!</strong> Les voix, la guitare (y compris la guitare rythmique), la basse et la batterie possèdent une série équivalente. Les variantes 4-Lanes / Pro Drums et 5-Lanes / Pro Keys comptent dans la même famille de médailles.</p>
-     <p>Pour consulter tes médailles et leur progression, ouvre <a href="profil.html"><strong>Mon profil</strong></a>. Pendant une soirée, les icônes de médailles peuvent aussi apparaître à côté des Rockstars dans la <a href="file.html"><strong>File de la soirée</strong></a>; clique sur une médaille pour voir leur collection. Le catalogue peut également afficher tes médailles déverrouillées sur les filtres d'instruments.</p>
-    </div>
-   </details>
+
   </div>
  </div>
 </details>
