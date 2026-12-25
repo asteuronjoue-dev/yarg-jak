@@ -2392,8 +2392,6 @@ document.getElementById('yarg-tips-index').hidden=catalogWelcomeDismissed(CATALO
           await refreshPlaylistDirectory();
           const {data:{user}}=await collectionsSb.auth.getUser();
           signedInRockstar=user&&!user.is_anonymous&&user.app_metadata?.provider!=='anonymous'?user:null;
-          // Do not block favorites, playlists or page rendering while medals load.
-          loadRockstarMedalIcons(signedInRockstar);
           const hint=document.getElementById('catalog-account-hint');
           if(signedInRockstar&&hint){hint.textContent='Chargement de tes favoris Rockstar…';}
           else if(hint){hint.textContent='Pour sauvegarder des favoris, connecte-toi dans Mon profil.';}
