@@ -353,57 +353,6 @@ body.yarg-display-mode #yarg-my-next-banner{display:none!important}
 @media(max-width:650px){.history-times{align-items:flex-start;width:100%}.queue-card-top{align-items:flex-start}.queue-legend span{font-size:11px}}
 
 .yarg-member-instrument-icon{height:30px;width:30px;object-fit:contain;vertical-align:middle}
-.yarg-member-instrument-icon-button{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;padding:2px;border:1px solid #546870;border-radius:9px;background:#202d34;cursor:pointer;vertical-align:middle}
-.yarg-member-instrument-icon-button:hover,.yarg-member-instrument-icon-button:focus-visible{border-color:#79e7d3;outline-offset:2px}
-.yarg-collection-overlay{position:fixed;inset:0;background:#03080ddc;z-index:30000;display:grid;place-items:center;padding:14px}
-.yarg-collection-overlay[hidden]{display:none!important}
-.yarg-collection-dialog{width:min(700px,100%);max-height:85vh;overflow:auto;background:#18252d;border:1px solid #61717b;color:#fff;border-radius:18px;padding:18px;box-shadow:0 20px 70px #000b}
-.yarg-collection-top{display:flex;align-items:start;justify-content:space-between;gap:12px}
-.yarg-collection-top h2{margin:0 0 4px}
-.yarg-collection-top button{border:1px solid #677b84;background:#283a43;color:#fff;border-radius:9px;padding:8px 12px;cursor:pointer}
-.yarg-collection-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:11px;margin-top:17px}
-.yarg-collection-item{background:#1d3039;border:1px solid #455862;border-radius:13px;padding:11px;min-width:0}
-.yarg-collection-identity{display:flex;align-items:center;gap:9px}
-.yarg-collection-identity img{height:55px;width:55px;object-fit:contain;flex:none}
-/* Guitar and rhythm guitar share one achievement rank: alternate their medal art. */
-.yarg-guitar-medal-duo{position:relative;display:inline-block;width:55px;height:55px;flex:0 0 55px;vertical-align:middle}
-.yarg-collection-identity .yarg-guitar-medal-duo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-/* The medals have transparency: fade each one out completely BEFORE showing the other. */
-.yarg-guitar-medal-duo img:first-child{z-index:1;opacity:0;visibility:visible;animation:yargLeadGuitarFade 6s ease-in-out infinite}
-.yarg-guitar-medal-duo img:last-child{opacity:0;visibility:hidden;animation:yargRhythmGuitarFade 6s ease-in-out infinite}
-@keyframes yargLeadGuitarFade{
- 0%{opacity:0;visibility:visible}
- 10%,40%{opacity:1;visibility:visible}
- 49.99%{opacity:0;visibility:visible}
- 50%,99.99%{opacity:0;visibility:hidden}
- 100%{opacity:0;visibility:visible}
-}
-@keyframes yargRhythmGuitarFade{
- 0%,49.99%{opacity:0;visibility:hidden}
- 50%{opacity:0;visibility:visible}
- 60%,90%{opacity:1;visibility:visible}
- 99.99%{opacity:0;visibility:visible}
- 100%{opacity:0;visibility:hidden}
-}
-@media(prefers-reduced-motion:reduce){
- .yarg-guitar-medal-duo img:first-child{animation:none;opacity:1;visibility:visible}
- .yarg-guitar-medal-duo img:last-child{animation:none;opacity:0;visibility:hidden}
-}
-.yarg-collection-identity b,.yarg-collection-identity small{display:block}
-.yarg-collection-identity small{color:#b7cbd4;margin-top:4px}
-.yarg-collection-bar{height:6px;background:#364951;border-radius:20px;margin-top:11px;overflow:hidden}
-.yarg-collection-bar>span{height:100%;background:#65e0bd;display:block}
-.yarg-collection-count{color:#c5d5da;font-size:12px;margin-top:8px}
-.yarg-collection-section-label{font-size:1rem;font-weight:850;margin:20px 0 0;color:#b7ecdf}
-.yarg-collection-special-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
-.yarg-collection-special-title{border-radius:10px;border:1px solid #b78f4a;background:#342c21;color:#ffdc9d;padding:9px 12px;font-weight:850;font-size:.88rem}
-.yarg-collection-special-title.is-equipped{border-color:#63d6c3;background:#193833;color:#c5fff0}
-.yarg-collection-stat-symbol{display:grid;place-items:center;width:55px;height:55px;flex:0 0 55px;font-size:35px;line-height:1}
-.yarg-collection-other .yarg-collection-item{background:#1c2b33}
-.yarg-collection-stat-value{margin-top:9px;font-weight:900;font-size:.91rem;color:#f5f9fb}
-.yarg-collection-stat-note{font-size:.76rem;line-height:1.45;color:#b5cbd1;margin-top:5px}
-@media(max-width:550px){.yarg-collection-stat-symbol{width:39px;height:39px;flex-basis:39px;font-size:29px}.yarg-collection-special-title{font-size:.8rem;padding:8px 10px}}
-@media(max-width:550px){.yarg-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.yarg-collection-item{padding:8px}.yarg-collection-identity img{height:39px;width:39px}.yarg-collection-identity .yarg-guitar-medal-duo{width:39px;height:39px;flex-basis:39px}.yarg-collection-dialog{padding:12px}}
 
 /* Compact queue performer rows; other people's difficulty is not shown. */
 .member.yarg-performer-row{display:flex;align-items:center;gap:7px 9px;flex-wrap:wrap;margin:8px 0;min-height:37px;line-height:1.3}
@@ -602,17 +551,7 @@ body.yarg-display-mode #yarg-my-next-banner{display:none!important}
 
 </main>
 
-<div id="yarg-collection-overlay" class="yarg-collection-overlay" hidden>
- <section class="yarg-collection-dialog" role="dialog" aria-modal="true" aria-labelledby="yarg-collection-name" tabindex="-1">
-  <div class="yarg-collection-top"><div><h2 id="yarg-collection-name">Collection Rockstar</h2><p class="hint">Titres et progression à vie</p></div><button type="button" id="yarg-collection-close" aria-label="Fermer la collection">Fermer</button></div>
-  <div id="yarg-collection-special" hidden></div>
-  <h3 class="yarg-collection-section-label">Médailles d’instruments</h3>
-  <div id="yarg-collection-grid" class="yarg-collection-grid"></div>
-  <h3 class="yarg-collection-section-label">Autres succès et statistiques</h3>
-  <div id="yarg-collection-other" class="yarg-collection-grid"></div>
- </section>
-</div>
-
+<!-- Instrument achievement medals and collection UI retired. -->
 <script>
 /* Colle ici les MÊMES valeurs que dans demande.html / index.html. */
 const SUPABASE_URL = "https://xbhfjzurytdknbqvksjq.supabase.co";
@@ -694,137 +633,11 @@ const medalNames=['En bois','Bronze','Argent','Or','Platine','Émeraude','Diaman
 const medalSlugs=['wood','bronze','silver','gold','platinum','emerald','diamond','master','grand-master','champion'];
 const medalThresholds=[1,5,15,25,40,60,90,120,150,200];
 const medalCategories=[['guitar','Guitare'],['bass','Basse'],['drums','Batterie'],['keys','Clavier'],['vocals','Voix']];
-function medalFamily(x){return ['guitar','rhythm_guitar'].includes(x)?'guitar':['drums','drums_4lane','pro_drums'].includes(x)?'drums':['keys','pro_keys'].includes(x)?'keys':['bass','vocals'].includes(x)?x:'';}
-function medalAsset(category,tier){const n=Math.max(0,Math.min(10,Number(tier)||0));return n?'assets/medals/'+category+'-'+String(n).padStart(2,'0')+'-'+medalSlugs[n-1]+'.png':'assets/medals/'+category+'-fallback.png';}
-function medalMarkup(name,instrument,microphone,profileId){
- const category=medalFamily(instrument)||(microphone?'vocals':'');
+function instrumentIconMarkup(instrument,microphone){
+ const category=(['guitar','rhythm_guitar'].includes(instrument)?'guitar':['drums','drums_4lane','pro_drums'].includes(instrument)?'drums':['keys','pro_keys'].includes(instrument)?'keys':['bass','vocals'].includes(instrument)?instrument:(microphone?'vocals':''));
  if(!category)return '';
- const tier=performerMedals.get(String(profileId||''))?.get(category)?.tier||0;
  const artwork=instrument==='rhythm_guitar'?'rhythm_guitar':category;
- const fallback='assets/medals/'+artwork+'-fallback.png';
- const img='<img class="yarg-member-instrument-icon" src="'+medalAsset(artwork,tier)+'" onerror="this.onerror=null;this.src=\''+fallback+'\'" alt="'+esc(category+' : '+(tier?medalNames[tier-1]:'Non classé'))+'">';
- if(IS_PUBLIC_DISPLAY||!profileId||!performerMedals.has(String(profileId)))return img;
- return '<button type="button" class="yarg-member-instrument-icon-button" data-collection-user="'+esc(String(profileId))+'" data-collection-name="'+esc(name)+'" title="Voir les médailles de '+esc(name)+'" aria-label="Voir les médailles de '+esc(name)+'">'+img+'</button>';
-}
-function openMedalCollection(userId,name,button){
- const collection=performerMedals.get(String(userId));if(!collection)return;
- collectionTrigger=button;
- document.getElementById('yarg-collection-name').textContent='Collection de '+name;
- const grid=document.getElementById('yarg-collection-grid');grid.replaceChildren();
- for(const [category,label] of medalCategories){
-  const details=collection.get(category)||{tier:0,performances:0};
-  const tier=Math.max(0,Math.min(10,Number(details.tier)||0));
-  const performances=Math.max(0,Number(details.performances)||0);
-  const item=document.createElement('div');item.className='yarg-collection-item';
-  const identity=document.createElement('div');identity.className='yarg-collection-identity';
-  const makeImage=artwork=>{
-    const img=document.createElement('img');img.alt='';img.src=medalAsset(artwork,tier);
-    img.onerror=()=>{img.onerror=null;img.src=medalAsset(artwork,0)};
-    return img;
-   };
-   const image=category==='guitar'?document.createElement('span'):makeImage(category);
-   if(category==='guitar'){image.className='yarg-guitar-medal-duo';image.append(makeImage('guitar'),makeImage('rhythm_guitar'))}
-  const heading=document.createElement('div');
-  const bold=document.createElement('b');bold.textContent=label;
-  const desc=document.createElement('small');desc.textContent=tier?medalNames[tier-1]:'Aucune médaille';
-  heading.append(bold,desc);identity.append(image,heading);
-  const bar=document.createElement('div');bar.className='yarg-collection-bar';
-  const fill=document.createElement('span');const next=medalThresholds[tier],previous=tier?medalThresholds[tier-1]:0;
-  fill.style.width=(next?Math.max(0,Math.min(100,(performances-previous)*100/(next-previous))):100)+'%';bar.append(fill);
-  const count=document.createElement('div');count.className='yarg-collection-count';
-  count.textContent=performances+' prestation'+(performances===1?'':'s')+(next?' · Prochain rang : '+next:' · Champion atteint');
-  item.append(identity,bar,count);grid.append(item);
- }
- const achievement=performerAchievements.get(String(userId));
- const specialHost=document.getElementById('yarg-collection-special');specialHost.replaceChildren();
- const specials=Array.isArray(achievement?.special_titles)?achievement.special_titles:[];
- specialHost.hidden=!specials.length;
- if(specials.length){
-  const label=document.createElement('h3');label.className='yarg-collection-section-label';label.textContent='Titres spéciaux débloqués';specialHost.append(label);
-  const list=document.createElement('div');list.className='yarg-collection-special-list';
-  for(const title of specials){
-   const badge=document.createElement('span');badge.className='yarg-collection-special-title'+(title.code===achievement.equipped_title?' is-equipped':'');
-   badge.textContent=String(title.label||'')+(title.code===achievement.equipped_title?' ✓ Équipé':'');list.append(badge);
-  }
-  specialHost.append(list);
- }
- const other=document.getElementById('yarg-collection-other');other.replaceChildren();
- const values=achievement?.progress||{};
- const extra=[
-  ['parties','Présence aux soirées','🌟','soirée',[3,10,25,40,64,103,165],['Vétéran','Pilier de la scène','Légende vivante','Diamant','Maître','Grand maître','Champion']],
-  ['stage_minutes','Temps sur scène','⏱️','minute',[15,60,300,900,3000,4800,7680,12288],['Échauffement','Habitué des planches','Bête de scène','Monstre de scène','Immortel du rock','Maître','Grand maître','Champion']],
-  ['confirmed_additions','Ajouts à la bibliothèque','🎵','ajout confirmé',[1,3,5,10,20,35,60,100],['Défricheur musical','Argent','Or','Platine','Diamant','Maître','Grand maître','Champion']],
-  ['library_requests','Chansons demandées au catalogue','📩','demande',[],[]],
-  ['played','Chansons jouées sur scène','🎸','prestation',[],[]]
- ];
- for(const [key,label,symbol,unit,thresholds,titles] of extra){
-  const value=Math.max(0,Number(values[key])||0);
-  const completed=thresholds.filter(goal=>value>=goal).length;
-  const next=thresholds[completed];
-  const card=document.createElement('div');card.className='yarg-collection-item';
-  const identity=document.createElement('div');identity.className='yarg-collection-identity';
-  const image=document.createElement('span');image.className='yarg-collection-stat-symbol';image.textContent=symbol;
-  const heading=document.createElement('div');const strong=document.createElement('b');strong.textContent=label;
-  const subtitle=document.createElement('small');subtitle.textContent=thresholds.length?(completed?titles[completed-1]:'Aucun palier débloqué'):'Nombre total';
-  heading.append(strong,subtitle);identity.append(image,heading);card.append(identity);
-  const count=document.createElement('div');count.className='yarg-collection-stat-value';
-  count.textContent=value+' '+unit+(value===1?'':'s');card.append(count);
-  if(next){
-   const previous=completed?thresholds[completed-1]:0;
-   const bar=document.createElement('div');bar.className='yarg-collection-bar';
-   const fill=document.createElement('span');fill.style.width=Math.min(100,Math.max(0,(value-previous)*100/(next-previous)))+'%';
-   bar.append(fill);card.append(bar);
-   const caption=document.createElement('div');caption.className='yarg-collection-stat-note';
-   caption.textContent=value+'/'+next+' · Prochain : '+titles[completed];card.append(caption);
-  }else if(thresholds.length){
-   const caption=document.createElement('div');caption.className='yarg-collection-stat-note';caption.textContent='Tous les paliers débloqués !';card.append(caption);
-  }
-  other.append(card);
- }
- document.getElementById('yarg-collection-overlay').hidden=false;document.getElementById('yarg-collection-close').focus();
-}
-function closeMedalCollection(){
- document.getElementById('yarg-collection-overlay').hidden=true;
- if(collectionTrigger?.isConnected)collectionTrigger.focus();
- collectionTrigger=null;
-}
-document.getElementById('yarg-collection-close').addEventListener('click',closeMedalCollection);
-document.getElementById('yarg-collection-overlay').addEventListener('click',e=>{if(e.target.id==='yarg-collection-overlay')closeMedalCollection()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('yarg-collection-overlay').hidden)closeMedalCollection()});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-collection-user]');if(b)openMedalCollection(b.dataset.collectionUser,b.dataset.collectionName||'Rockstar',b)});
-async function loadPerformerMedals(){
- performerMedals=new Map();performerAchievements=new Map();
- if(!settings?.current_session_id)return;
- try{
-  const [medals,achievements]=await Promise.all([
-   sb.rpc('yarg_public_performer_medals',{p_session_id:settings.current_session_id}),
-   sb.rpc('yarg_public_rockstar_achievements',{p_session_id:settings.current_session_id})
-  ]);
-  if(medals.error)throw medals.error;
-  if(achievements.error)console.warn('Progression Rockstar indisponible',achievements.error);
-  for(const row of achievements.data||[]){
-   const userId=String(row.user_id);
-   const progress=row.progress||{};
-   performerAchievements.set(userId,{
-    progress,special_titles:row.special_titles||[],equipped_title:row.equipped_title||null
-   });
-   // Preserve the collection button for historical performers without a
-   // currently waiting/playing song.
-   const categories=new Map();
-   for(const [category] of medalCategories){
-    const performances=Math.max(0,Number(progress[category])||0);
-    const tier=medalThresholds.filter(threshold=>performances>=threshold).length;
-    categories.set(category,{tier,performances});
-   }
-   performerMedals.set(userId,categories);
-  }
-  for(const row of medals.data||[]){
-   const userId=String(row.user_id||'');
-   if(!userId||!medalCategories.some(x=>x[0]===row.category))continue;
-   if(!performerMedals.has(userId))performerMedals.set(userId,new Map());
-   performerMedals.get(userId).set(row.category,{tier:Math.max(0,Math.min(10,Number(row.tier)||0)),performances:Math.max(0,Number(row.performances)||0)});
-  }
- }catch(e){console.warn('Médailles des participants indisponibles',e)}
+ return '<img class="yarg-member-instrument-icon" src="assets/medals/'+artwork+'-fallback.png" alt="" aria-hidden="true">';
 }
 
 function savedBandTokens(){try{return JSON.parse(localStorage.getItem('yarg_band_tokens')||'{}')}catch{return {}}}
@@ -1068,8 +881,8 @@ function memberLine(name,instrument,difficulty,microphone,harmony,preferredGuita
  const harmonyName=harmonyNumber===1?'Chant principal':`Harmonie ${harmonyNumber}`;
  const vocalPart=instrument==='vocals'&&harmonyNumber>0?`<span class="yarg-performer-detail" title="${esc(harmonyName)}" aria-label="${esc(harmonyName)}">${esc(harmonyName)}</span>`:'';
  // When someone plays and sings, show their unlocked VOCALS medal beside the main instrument (fallback for guests and no rank).
- const extraMic=microphone&&instrument!=='vocals'?`<span class="yarg-performer-extra-vocals" title="Chante aussi">${medalMarkup(name,'vocals',false,profileId)}</span>`:'';
- const instrumentIcons=`<span class="yarg-performer-instrument-icons">${medalMarkup(name,chartMode,microphone,profileId)}${extraMic}</span>`;
+ const extraMic=microphone&&instrument!=='vocals'?`<span class="yarg-performer-extra-vocals" title="Chante aussi">${instrumentIconMarkup('vocals',false)}</span>`:'';
+ const instrumentIcons=`<span class="yarg-performer-instrument-icons">${instrumentIconMarkup(chartMode,microphone)}${extraMic}</span>`;
  const subtypeText=({
   drums_4lane:'4-Lanes',
   pro_drums:'Pro Drums',
@@ -1510,14 +1323,14 @@ async function loadQueue(){
   }
 
   const ids=[...new Set([...requests,...completedRequests].map(x=>x.id))];
-  if(!ids.length){members=[];performerMedals=new Map();confirmedReadyMembers=new Set();confirmedReadyRequesters=new Set();render();return;}
+  if(!ids.length){members=[];confirmedReadyMembers=new Set();confirmedReadyRequesters=new Set();render();return;}
 
   const {data:m,error:e2}=await sb.from('performance_members')
     .select('id,performance_request_id,rockstar_profile_id,rockstar_name,instrument,instrument_mode,difficulty,microphone,vocal_harmony,preferred_guitar,withdrawn_at,created_at')
     .in('performance_request_id',ids);
   if(e2)throw e2;
   members=m||[];
-  await Promise.all([loadEquippedTitles(),loadPerformerMedals()]);
+  await loadEquippedTitles();
   render();
 }
 
