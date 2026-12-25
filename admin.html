@@ -422,6 +422,19 @@ body.yarg-unified-page{
 .mc-performer-summary-item{border-color:#466b65;background:#1b302f}
 @media(max-width:750px){.mc-performer{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;min-height:0;padding:9px 10px}.mc-performer-icon{width:31px;height:31px;flex-basis:31px}.mc-performer-name{flex:1 1 calc(100% - 92px)}.mc-performer-info{flex:1 1 auto}.mc-performer-guitar{width:clamp(118px,37vw,188px);height:clamp(88px,28vw,130px);max-width:100%;margin:0 0 0 auto;object-fit:contain}.mc-performer-guitar-space{display:none}.mc-performer-state{margin-left:auto}}
 
+
+/* Physical inventory available for the current party */
+.mc-instrument-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px;margin:14px 0}
+.mc-instrument-card{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);cursor:pointer;min-width:0}
+.mc-instrument-card:has(input:checked){border-color:var(--teal);background:#173238}
+.mc-instrument-card img{width:78px;height:70px;object-fit:contain;display:block}
+.mc-instrument-placeholder{width:78px;height:70px;display:grid;place-items:center;font-size:2.1rem;background:#22343d;border-radius:9px}
+.mc-instrument-card strong{display:block;font-size:.9rem;line-height:1.25}
+.mc-instrument-card small{display:block;color:var(--muted);font-size:.75rem;margin-top:3px}
+.mc-instrument-card input{accent-color:var(--teal);width:18px;height:18px;margin:8px 0 0}
+.mc-instrument-card .mc-instrument-toggle{display:flex;align-items:center;gap:7px;font-size:.77rem;font-weight:800;color:#c8d8dc}
+.mc-instrument-group{margin:16px 0 6px;font-size:1rem}
+
 </style><style>.mc-request-metrics{display:flex;flex-wrap:wrap;gap:5px 12px;margin:9px 0;padding:8px 10px;border-radius:9px;background:#152b30;border:1px solid #31595d;color:#b3e5df;font-size:.78rem;font-weight:750}.mc-request-metrics span:last-child{color:#dce5e6}</style><link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=3">
 <meta name="theme-color" content="#101214">
@@ -532,6 +545,33 @@ body.yarg-unified-page{
 </div><p id="mc-preflight-mode" class="help"></p>
 <button type="button" id="mc-preflight-reset" class="quiet small">Décocher les vérifications</button>
 </details>
+
+<section class="card" id="mc-instrument-availability">
+ <div class="flex"><div><h2>🎸 Instruments disponibles</h2><p class="help">Active uniquement le matériel que tu apportes à cette soirée. Chaque instrument est géré séparément.</p></div><span id="mc-instrument-save-status" class="muted" role="status">Chargement…</span></div>
+ <h3 class="mc-instrument-group">Guitares</h3>
+ <div class="mc-instrument-grid">
+  <label class="mc-instrument-card"><img src="assets/ospuze-rockband.png" alt="Guitare OSPUZE"><span><strong>OSPUZE</strong><small>Guitare</small><span class="mc-instrument-toggle"><input type="checkbox" data-party-instrument="guitar_ospuze"> Disponible</span></span></label>
+  <label class="mc-instrument-card"><img src="assets/sunburst-guitar-hero.png" alt="Guitare Sunburst"><span><strong>Sunburst</strong><small>Guitare Guitar Hero</small><span class="mc-instrument-toggle"><input type="checkbox" data-party-instrument="guitar_sunburst"> Disponible</span></span></label>
+  <label class="mc-instrument-card"><img src="assets/blue-guitar-crkd.png" alt="Guitare CRKD"><span><strong>CRKD</strong><small>Guitare</small><span class="mc-instrument-toggle"><input type="checkbox" data-party-instrument="guitar_crkd"> Disponible</span></span></label>
+ </div>
+ <h3 class="mc-instrument-group">Basses</h3>
+ <div class="mc-instrument-grid">
+  <label class="mc-instrument-card"><img src="assets/precision-bass-hot-rod-red-sea-foam-green.svg" alt="Fender Precision Bass Seafoam Green"><span><strong>Fender Precision Bass</strong><small>Seafoam Green</small><span class="mc-instrument-toggle"><input type="checkbox" data-party-instrument="bass_seafoam"> Disponible</span></span></label>
+  <label class="mc-instrument-card"><img src="assets/precision-bass.png" alt="Fender Precision Bass off-white"><span><strong>Fender Precision Bass</strong><small>Off-White</small><span class="mc-instrument-toggle"><input type="checkbox" data-party-instrument="bass_offwhite"> Disponible</span></span></label>
+ </div>
+ <h3 class="mc-instrument-group">Autres instruments</h3>
+ <div class="mc-instrument-grid">
+  <label class="mc-instrument-card"><span class="mc-instrument-placeholder" aria-hidden="true">🥁</span><span><strong>Batterie Rock Band</strong><small>Batterie</small><span class="mc-instrument-toggle"><input type="checkbox" data-party-instrument="drums"> Disponible</span></span></label>
+  <label class="mc-instrument-card"><span class="mc-instrument-placeholder" aria-hidden="true">🎹</span><span><strong>Clavier Pro Keys</strong><small>Clavier</small><span class="mc-instrument-toggle"><input type="checkbox" data-party-instrument="keys"> Disponible</span></span></label>
+ </div>
+ <h3 class="mc-instrument-group">Microphones</h3>
+ <div class="mc-instrument-grid">
+  <label class="mc-instrument-card"><span class="mc-instrument-placeholder" aria-hidden="true">🎤</span><span><strong>Guitar Hero</strong><small>Microphone</small><span class="mc-instrument-toggle"><input type="checkbox" data-party-instrument="mic_guitar_hero"> Disponible</span></span></label>
+  <label class="mc-instrument-card"><span class="mc-instrument-placeholder" aria-hidden="true">🎤</span><span><strong>Rock Band</strong><small>Microphone</small><span class="mc-instrument-toggle"><input type="checkbox" data-party-instrument="mic_rock_band"> Disponible</span></span></label>
+  <label class="mc-instrument-card"><span class="mc-instrument-placeholder" aria-hidden="true">🎤</span><span><strong>Konami</strong><small>Microphone</small><span class="mc-instrument-toggle"><input type="checkbox" data-party-instrument="mic_konami"> Disponible</span></span></label>
+ </div>
+ <p class="help">Les modifications sont enregistrées automatiquement pour la soirée en cours.</p>
+</section>
 <section class="card"><h2>Configuration de la soirée</h2><form id="settings-form"><div class="grid"><label>Nom de la soirée<input id="party-name" maxlength="100" required></label><label>Nom du MC<input id="mc-name" maxlength="60" required></label></div><div class="mode"><input id="party-mode" type="checkbox"><label for="party-mode">Mode soirée actif : accepter les nouvelles demandes</label></div><button class="primary" type="submit">Enregistrer les réglages</button></form><p class="help">Désactiver le Mode soirée ferme les demandes, mais n’archive pas la soirée. Pour la faire apparaître au Hall of Fame, utilise « Terminer et archiver la soirée » ci-dessous.</p></section>
 <section class="card" id="push-health-section"><div class="flex"><h2>Notifications Web Push des Rockstars</h2><button type="button" id="push-health-refresh">Actualiser</button></div><p class="help">Appareils abonnés aux alertes d'invitation, de passage imminent et de prochain passage. Un compte peut avoir plusieurs appareils. Il faut activer les notifications dans Mon profil.</p><div id="push-health-summary" class="muted">Chargement…</div><div id="push-health-list" class="owner-list"></div>
 <details class="mc-push-diagnostics">
@@ -829,6 +869,36 @@ $('mc-preflight-list').addEventListener('change',savePreflight);
 $('mc-preflight-reset').onclick=()=>{
  document.querySelectorAll('[data-preflight]').forEach(input=>input.checked=false);savePreflight();
 };
+
+const mcPartyInstrumentDefaults={guitar_ospuze:true,guitar_sunburst:true,guitar_crkd:true,bass_seafoam:true,bass_offwhite:true,drums:true,keys:true,mic_guitar_hero:true,mic_rock_band:true,mic_konami:true};
+let mcSavingInstrumentAvailability=false;
+function syncPartyInstrumentControls(){
+ const available={...mcPartyInstrumentDefaults,...(snapshot?.session?.instruments_available||{})};
+ document.querySelectorAll('[data-party-instrument]').forEach(input=>{input.checked=available[input.dataset.partyInstrument]!==false;input.disabled=!snapshot?.session?.is_active||mcSavingInstrumentAvailability;});
+ $('mc-instrument-save-status').textContent=snapshot?.session?.is_active?'Enregistré pour cette soirée':'Aucune soirée active';
+}
+async function savePartyInstrumentAvailability(){
+ if(mcSavingInstrumentAvailability)return;
+ const inputs=[...document.querySelectorAll('[data-party-instrument]')];
+ const available={};inputs.forEach(input=>available[input.dataset.partyInstrument]=input.checked);
+ mcSavingInstrumentAvailability=true;
+ inputs.forEach(input=>input.disabled=true);
+ $('mc-instrument-save-status').textContent='Enregistrement…';
+ try{
+  const {error}=await sb.rpc('yarg_admin_set_instruments_available',{p_available:available});
+  if(error)throw error;
+  snapshot.session.instruments_available=available;
+  $('mc-instrument-save-status').textContent='Enregistré ✓';
+ }catch(error){
+  notice('Disponibilité des instruments non enregistrée : '+(error.message||error),true);
+  syncPartyInstrumentControls();
+ }finally{
+  mcSavingInstrumentAvailability=false;
+  inputs.forEach(input=>input.disabled=!snapshot?.session?.is_active);
+ }
+}
+document.querySelectorAll('[data-party-instrument]').forEach(input=>input.addEventListener('change',()=>void savePartyInstrumentAvailability()));
+
 function render(){
  const openMemberTools=new Set([...document.querySelectorAll('details[data-mc-tools-request][open]')].map(el=>el.dataset.mcToolsRequest));
  const openHistoryTools=new Set([...document.querySelectorAll('details[data-mc-history-request][open]')].map(el=>el.dataset.mcHistoryRequest));
@@ -837,6 +907,7 @@ function render(){
  const s=snapshot.settings||{};const session=snapshot.session||{};
  applyAdminPartyMode(s);
  syncPreflight();
+ syncPartyInstrumentControls();
  $('session-line').textContent=partyStillOn(s)?'Mode soirée actif : demandes ouvertes':'Demandes fermées · soirée non archivée. Termine-la dans « Soirée » pour l’ajouter au Hall of Fame.';
  const rows=snapshot.requests||[];
 
