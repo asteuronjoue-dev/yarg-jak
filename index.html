@@ -2533,9 +2533,20 @@ document.getElementById('yarg-tips-index').hidden=catalogWelcomeDismissed(CATALO
 
         function goToResults(){
             const bannerHeight=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--yarg-next-banner-height'))||0;
-            const y=window.pageYOffset+resultsSummary.getBoundingClientRect().top-bannerHeight-12;
             const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            window.scrollTo({top:Math.max(0,y),behavior:reducedMotion?'auto':'smooth'});
+            const behavior=reducedMotion?'auto':'smooth';
+            const targetTop=resultsSummary.getBoundingClientRect().top-bannerHeight-12;
+            // Installed/PWA WebViews may keep #scroll as the scrolling element,
+            // while regular browsers use the document viewport.
+            const scrollStyle=getComputedStyle(scrollEl);
+            const scrollsInternally=/(auto|scroll|overlay)/.test(scrollStyle.overflowY)&&scrollEl.scrollHeight>scrollEl.clientHeight+2;
+            if(scrollsInternally){
+                const y=scrollEl.scrollTop+targetTop-scrollEl.getBoundingClientRect().top;
+                scrollEl.scrollTo({top:Math.max(0,y),behavior});
+            }else{
+                const y=window.pageYOffset+targetTop;
+                window.scrollTo({top:Math.max(0,y),behavior});
+            }
         }
 
         // Debounced search
