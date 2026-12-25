@@ -365,8 +365,8 @@ function applyMemberPreferences(m){
 }
 
 const guitarNames=[['','Peu importe — je prendrai une guitare restante'],...(partyEquipment.guitar_ospuze?[['osp uze','OSPUZE']]:[]),...(partyEquipment.guitar_crkd? [['crkd','Blue Guitar - CRKD']]:[]),...(partyEquipment.guitar_sunburst?[['sunburst','Sunburst - Guitar Hero']]:[]),...(partyEquipment.bass_seafoam||partyEquipment.bass_offwhite?[['precision-bass','Fender Precision Bass (basse seulement)']]:[])];
-function normalizeGuitarChoice(value){const key=String(value||'').trim().toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ');return key==='crkd'||key==='sunburst'?key:key==='precision bass'?'precision-bass':''}
-const guitarPhotos={crkd:'assets/blue-guitar-crkd.png',sunburst:'assets/sunburst-guitar-hero.png','precision-bass':'assets/precision-bass.png'};
+function normalizeGuitarChoice(value){const key=String(value||'').trim().toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ');return key==='crkd'||key==='sunburst'||key==='osp uze'?key:key==='precision bass'?'precision-bass':''}
+const guitarPhotos={'osp uze':'assets/ospuze-rockband.png',crkd:'assets/blue-guitar-crkd.png',sunburst:'assets/sunburst-guitar-hero.png','precision-bass':'assets/precision-bass.png'};
 function showGuitarPhoto(m,card){
  const img=card.querySelector('[data-guitar-photo]');
  if(!img)return;
