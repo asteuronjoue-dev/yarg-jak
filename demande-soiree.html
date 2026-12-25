@@ -415,7 +415,7 @@ async function prefillSignedInRockstar(){
 
 const instrumentFamily=mode=>!mode?'':mode==='flex'?'flex':['guitar','rhythm_guitar','bass'].includes(mode)?'guitar':mode==='vocals'?'vocals':mode.startsWith('drums_')||mode==='pro_drums'?'drums':'keys';
 function model(){return {id:++nextId,name:'',guestName:'',mode:options[0]?.[0]||'',difficulty:'',microphone:false,harmony:1,profileId:'',guitarChoice:'',instrumentInfoOpen:false}}
-function counts(){return {guitars:members.filter(m=>instrumentFamily(m.mode)==='guitar').length,drums:members.filter(m=>instrumentFamily(m.mode)==='drums').length,keys:members.filter(m=>instrumentFamily(m.mode)==='keys').length,mics:members.filter(m=>m.mode==='vocals'||m.microphone).length,flex:members.filter(m=>m.mode==='flex').length}}
+function counts(){return {guitars:members.filter(m=>instrumentFamily(m.mode)==='guitar').length,standardGuitars:members.filter(m=>instrumentFamily(m.mode)==='guitar'&&m.mode!=='bass').length,basses:members.filter(m=>m.mode==='bass').length,drums:members.filter(m=>instrumentFamily(m.mode)==='drums').length,keys:members.filter(m=>instrumentFamily(m.mode)==='keys').length,mics:members.filter(m=>m.mode==='vocals'||m.microphone).length,flex:members.filter(m=>m.mode==='flex').length}}
 // Three standard controllers + the bass-only Precision Bass, if the song has a bass chart.
 const limits={guitars:standardGuitarCount+bassCount,standardGuitars:standardGuitarCount,basses:bassCount,drums:drumsAvailable?1:0,keys:keysAvailable?1:0,mics:hasVocals?micCount:0};
 function freeInstrumentCapacity(c){return (limits.guitars-c.guitars)+(limits.drums-c.drums)+(limits.keys-c.keys)+(limits.mics-c.mics)-c.flex}
@@ -436,7 +436,7 @@ function allowed(m,mode){
  if((fam==='vocals'||(m.mode!=='vocals'&&m.microphone))&&others.filter(x=>x.mode==='vocals'||x.microphone).length>=limits.mics)return false;
  return true;
 }
-function message(){const c=counts();$('capacity').textContent=`Matériel utilisé : ${c.guitars}/${limits.guitars} guitares · ${c.mics}/${limits.mics} micros · ${c.drums}/${limits.drums} batterie · ${c.keys}/${limits.keys} clavier · ${c.flex} flex`;}
+function message(){const c=counts();$('capacity').textContent=`Matériel utilisé : ${c.standardGuitars}/${limits.standardGuitars} guitares · ${c.basses}/${limits.basses} basses · ${c.mics}/${limits.mics} micros · ${c.drums}/${limits.drums} batterie · ${c.keys}/${limits.keys} clavier · ${c.flex} flex`;}
 function render(){
  const host=$('members');host.replaceChildren();
  members.forEach((m,i)=>{
