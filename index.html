@@ -1383,7 +1383,7 @@ body.party-mode .yarg-catalog-heading{display:none}
       <li><strong>Tous les filtres et méthodes de recherche sont cumulatifs</strong> : tu peux choisir tes instruments puis fouiller dans une playlist et tu verras seulement les chansons qui satisfont tous tes filtres.</li>
       <li>Si tu veux trouver une chanson qui convient à tous les gens avec lesquels tu veux jouer, tu as deux options. La plus simple, <strong>clique sur les icônes qui correspondent aux instruments que toi et tes amis voulez jouer</strong>. La plus avancée, c'est d'utiliser la fonction de recherche par difficulté : tu cliques sur <span class="newbie-tips-icon">🔍</span> et tu pourras entrer exactement les difficultés et instruments voulus pour chacun des membres de ton band.</li>
       <li>Le <span class="newbie-tips-icon">❌</span> enlève tous les filtres en même temps.</li>
-      <li><strong>OPTIONNELLEMENT, crée-toi un compte</strong>. Tu pourras sauvegarder tes chansons favorites. Aussi, le site sauvegardera tes stats et tu pourras gagner des titres et des médailles, qui seront visibles par les autres participants de la soirée. Pis personnellement, je trouve ça pas mal cool. Mais en même temps, c'est moi qui ai fait le site web, fac je trouve toute cool.</li>
+      <li><strong>OPTIONNELLEMENT, crée-toi un compte</strong>. Tu pourras sauvegarder tes chansons favorites et retrouver tes participations. Pis personnellement, je trouve ça pas mal cool. Mais en même temps, c'est moi qui ai fait le site web, fac je trouve toute cool.</li>
       <li><strong>Si tu rencontres un bug, as des questions ou des commentaires</strong>, je t'invite à aller dans la section <a href="a-propos.html">À Propos</a>. Tu peux aussi aller voir un des MCs.</li>
       <li>Fais attention à mon matériel : si tu brises, tu paies :)</li>
     </ul>
@@ -1973,73 +1973,16 @@ document.getElementById('yarg-tips-index').hidden=catalogWelcomeDismissed(CATALO
         }
         let signedInRockstar=null, mcCanEdit=false, publicPlaylists=[],myFavoriteSongIds=new Set(),publicPlaylistSongIds=new Set();
         let directoryPlaylistEmojis=new Map(),playlistEmojiLoadVersion=0;
-        // Earned Rockstar instrument medals are a viewer preference, not song metadata.
-        // Guests, locked ranks, or missing PNGs always retain the original colored icons.
-        const ROCKSTAR_MEDAL_RANKS=['wood','bronze','silver','gold','platinum','emerald','diamond','master','grand-master','champion'];
-        const ROCKSTAR_INSTRUMENTS=['guitar','bass','drums','keys','vocals'];
-        let rockstarMedalIcons={};
-        let rockstarMedalLoadVersion=0;
         function instrumentIconFor(category,regularKey){
           return ICON_SRC[regularKey];
         }
-        // Medals only decorate the top-level filter chips, not song-list columns.
         function updateRockstarFilterMedals(){
           document.querySelectorAll('[data-rank-icon]').forEach(img=>{
             const category=img.dataset.rankIcon;
-            img.src=rockstarMedalIcons[category]||ICON_SRC[category==='vocals'?'vocal1':category];
+            img.src=ICON_SRC[category==='vocals'?'vocal1':category];
           });
-          // Keep the rhythm-guitar filter visually consistent for every Rockstar.
-          // Earned medal artwork remains available elsewhere on the website.
           const rhythmFilter=document.getElementById('rhythm-filter-icon');
           if(rhythmFilter)rhythmFilter.src=RHYTHM_ICON;
-        }
-        async function loadRockstarMedalIcons(user){
-          const version=++rockstarMedalLoadVersion;
-          rockstarMedalIcons={};
-          updateRockstarFilterMedals();
-          if(!user||!collectionsSb)return;
-          try{
-            const [catalog,owned,progress]=await Promise.all([
-              collectionsSb.from('yarg_title_catalog').select('code,category,metric,threshold,sort_order').in('category',ROCKSTAR_INSTRUMENTS),
-              collectionsSb.from('yarg_profile_titles').select('title_code').eq('user_id',user.id),
-              collectionsSb.rpc('yarg_profile_progress')
-            ]);
-            if(catalog.error)throw catalog.error;
-            if(owned.error)throw owned.error;
-            if(progress.error)throw progress.error;
-            if(version!==rockstarMedalLoadVersion)return;
-            const unlocked=new Set((owned.data||[]).map(t=>t.title_code));
-            const amounts=new Map((progress.data||[]).map(p=>[p.metric,Number(p.amount)||0]));
-            const chosen={};
-            for(const category of ROCKSTAR_INSTRUMENTS){
-              const tiers=(catalog.data||[]).filter(t=>t.category===category)
-                .sort((a,b)=>(Number(a.threshold)||0)-(Number(b.threshold)||0)||(Number(a.sort_order)||0)-(Number(b.sort_order)||0));
-              const earned=tiers.filter(t=>unlocked.has(t.code)&&(amounts.get(t.metric)||0)>=Number(t.threshold||1));
-              if(!earned.length)continue;
-              const level=Math.min(ROCKSTAR_MEDAL_RANKS.length,tiers.indexOf(earned[earned.length-1])+1);
-              if(level<1)continue;
-              chosen[category]='assets/medals/'+category+'-'+String(level).padStart(2,'0')+'-'+ROCKSTAR_MEDAL_RANKS[level-1]+'.png';
-              if(category==='guitar'){
-                chosen.rhythm_guitar='assets/medals/rhythm_guitar-'+String(level).padStart(2,'0')+'-'+ROCKSTAR_MEDAL_RANKS[level-1]+'.png';
-              }
-            }
-            // Check availability once per instrument, not once per catalogue song.
-            // A failed image never replaces the standard colored instrument icon.
-            const loaded=await Promise.all(Object.entries(chosen).map(([category,src])=>new Promise(resolve=>{
-              const img=new Image();
-              img.onload=()=>resolve([category,src]);
-              img.onerror=()=>resolve(null);
-              img.src=src;
-            })));
-            if(version!==rockstarMedalLoadVersion)return;
-            rockstarMedalIcons=Object.fromEntries(loaded.filter(Boolean));
-            updateRockstarFilterMedals();
-          }catch(error){
-            if(version!==rockstarMedalLoadVersion)return;
-            rockstarMedalIcons={};
-            updateRockstarFilterMedals();
-            console.warn('Médailles Rockstar indisponibles, icônes classiques conservées :',error);
-          }
         }
         const favoriteWritesInFlight=new Set();
         const emojiForPlaylist=name=>{
