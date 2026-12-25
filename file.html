@@ -206,7 +206,7 @@ body.yarg-display-mode main.wrap{width:100%;max-width:none;padding:0;margin:0}
 .display-joinable{color:#83ead1;font-weight:900}
 .display-closed{color:#adbbc2;font-weight:750}
 /* Écran public : petits pictogrammes des instruments encore disponibles.
-   Toujours utiliser les icônes colorées de base, jamais les médailles acquises. */
+   Toujours utiliser les icônes colorées de base. */
 .display-available-instruments{display:inline-flex;align-items:center;gap:4px;flex-wrap:nowrap;max-width:100%;padding:2px 5px;border:1px solid #41616a;border-radius:9px;background:#152b30;vertical-align:middle}
 .display-available-slot{display:inline-flex;align-items:center;justify-content:center;gap:1px;flex:0 0 auto;min-height:27px}
 .display-guitar-choices{gap:4px;flex-wrap:wrap;flex:0 1 auto;padding:2px 5px;border:1px solid #527174;border-radius:6px;color:#d8e9eb;font-size:.85em;font-weight:800}
@@ -352,9 +352,9 @@ body.yarg-display-mode #yarg-my-next-banner{display:none!important}
 .history-extra{font-size:13px;color:#b2c5cb;margin-top:9px}
 @media(max-width:650px){.history-times{align-items:flex-start;width:100%}.queue-card-top{align-items:flex-start}.queue-legend span{font-size:11px}}
 
-.yarg-member-medal{height:30px;width:30px;object-fit:contain;vertical-align:middle}
-.yarg-member-medal-button{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;padding:2px;border:1px solid #546870;border-radius:9px;background:#202d34;cursor:pointer;vertical-align:middle}
-.yarg-member-medal-button:hover,.yarg-member-medal-button:focus-visible{border-color:#79e7d3;outline-offset:2px}
+.yarg-member-instrument-icon{height:30px;width:30px;object-fit:contain;vertical-align:middle}
+.yarg-member-instrument-icon-button{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;padding:2px;border:1px solid #546870;border-radius:9px;background:#202d34;cursor:pointer;vertical-align:middle}
+.yarg-member-instrument-icon-button:hover,.yarg-member-instrument-icon-button:focus-visible{border-color:#79e7d3;outline-offset:2px}
 .yarg-collection-overlay{position:fixed;inset:0;background:#03080ddc;z-index:30000;display:grid;place-items:center;padding:14px}
 .yarg-collection-overlay[hidden]{display:none!important}
 .yarg-collection-dialog{width:min(700px,100%);max-height:85vh;overflow:auto;background:#18252d;border:1px solid #61717b;color:#fff;border-radius:18px;padding:18px;box-shadow:0 20px 70px #000b}
@@ -405,24 +405,24 @@ body.yarg-display-mode #yarg-my-next-banner{display:none!important}
 @media(max-width:550px){.yarg-collection-stat-symbol{width:39px;height:39px;flex-basis:39px;font-size:29px}.yarg-collection-special-title{font-size:.8rem;padding:8px 10px}}
 @media(max-width:550px){.yarg-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.yarg-collection-item{padding:8px}.yarg-collection-identity img{height:39px;width:39px}.yarg-collection-identity .yarg-guitar-medal-duo{width:39px;height:39px;flex-basis:39px}.yarg-collection-dialog{padding:12px}}
 
-/* Compact, medal-first queue performer rows; other people's difficulty is not shown. */
+/* Compact queue performer rows; other people's difficulty is not shown. */
 .member.yarg-performer-row{display:flex;align-items:center;gap:7px 9px;flex-wrap:wrap;margin:8px 0;min-height:37px;line-height:1.3}
 /* Tighten the space between the song information divider and its first performer. */
 .queue-card .band{margin-top:10px;padding-top:4px}
 .queue-card .band>.yarg-performer-row:first-child{margin-top:0}
 .queue-card .band>.yarg-performer-row{margin-bottom:5px}
 
-.yarg-performer-row .yarg-member-medal-button{flex:0 0 auto;min-width:35px;min-height:35px;border-color:#3c545c;background:#18272e}
+.yarg-performer-row .yarg-member-instrument-icon-button{flex:0 0 auto;min-width:35px;min-height:35px;border-color:#3c545c;background:#18272e}
 /* Keep both instrument icons together even when the performer row wraps. */
 .yarg-performer-instrument-icons{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;white-space:nowrap}
-.yarg-performer-instrument-icons>.yarg-member-medal{flex:0 0 36px}
+.yarg-performer-instrument-icons>.yarg-member-instrument-icon{flex:0 0 36px}
 .yarg-performer-name{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 9px;min-width:0}
 .yarg-performer-name b{font-size:1.03em;overflow-wrap:anywhere}
 .yarg-performer-row .yarg-equipped-title{display:inline-flex;align-items:center;border-color:#49545b;background:rgba(255,175,82,.06);padding:3px 8px;color:#ffbe82;font-size:.78em}
 .yarg-guitar-thumbnail{width:56px;height:36px;object-fit:contain;flex:0 0 auto;border:1px solid #35454d;border-radius:8px;background:#19252b;padding:2px}
 .yarg-performer-extra-vocals{display:inline-flex;align-items:center;justify-content:center;flex:0 0 36px;width:36px;height:36px}
-.yarg-performer-extra-vocals>.yarg-member-medal{width:36px;height:36px;box-sizing:border-box;padding:3px;object-fit:contain;flex:0 0 36px}
-.yarg-performer-extra-vocals>.yarg-member-medal-button{width:36px;height:36px;min-width:36px;min-height:36px;flex:0 0 36px}
+.yarg-performer-extra-vocals>.yarg-member-instrument-icon{width:36px;height:36px;box-sizing:border-box;padding:3px;object-fit:contain;flex:0 0 36px}
+.yarg-performer-extra-vocals>.yarg-member-instrument-icon-button{width:36px;height:36px;min-width:36px;min-height:36px;flex:0 0 36px}
 .yarg-performer-detail{font-size:11px;color:#bad5d9;font-weight:800;border-radius:7px;background:#21333b;border:1px solid #3c555f;padding:3px 5px;white-space:nowrap}
 .yarg-performer-pill{display:inline-flex;align-items:center;max-width:100%;padding:4px 8px;border-radius:7px;border:1px solid #627f90;background:#223744;color:#e4f4fa;font-size:11px;font-weight:800;line-height:1.2;white-space:nowrap}
 .yarg-performer-pill--subtype{border-color:#5684a7;background:#1e384c;color:#cce9ff}
@@ -443,16 +443,16 @@ body.yarg-display-mode #yarg-my-next-banner{display:none!important}
 @keyframes yargMyPerformerRainbow{
   to{background-position:0 0,300% 0}
 }
-/* Reserve exactly the same inset for bandmates; the rainbow border no longer offsets your medal. */
+/* Reserve the same inset for bandmates; the rainbow border no longer offsets the row. */
 .member.yarg-performer-row:not(.yarg-performer-row--mine){
   border:2px solid transparent;
   padding:5px 8px;
 }
-/* Clickable medal buttons and plain fallback icons share an identical 36px column. */
-.yarg-performer-row .yarg-member-medal-button{
+/* Instrument icons share an identical 36px column. */
+.yarg-performer-row .yarg-member-instrument-icon-button{
   width:36px;height:36px;min-width:36px;min-height:36px;flex:0 0 36px;
 }
-.yarg-performer-instrument-icons>.yarg-member-medal{
+.yarg-performer-instrument-icons>.yarg-member-instrument-icon{
   width:36px;height:36px;box-sizing:border-box;padding:3px;flex:0 0 36px;
 }
 .member.yarg-performer-row--mine .yarg-performer-name>b{color:#fff}
@@ -688,7 +688,7 @@ const BAND_TOKEN_KEY='yarg_band_secret_v1';
 function myBandToken(){let t=localStorage.getItem(BAND_TOKEN_KEY);if(!t){t=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem(BAND_TOKEN_KEY,t)}return t}
 let scoreRows=[];let managing=null;let myAccountMemberIds=new Set();let myRockstarName='';let myAuthId='';let equippedTitles=new Map();
 
-let performerMedals=new Map();let performerAchievements=new Map();
+let let performerAchievements=new Map();
 let collectionTrigger=null;
 const medalNames=['En bois','Bronze','Argent','Or','Platine','Émeraude','Diamant','Maître','Grand Maître','Champion'];
 const medalSlugs=['wood','bronze','silver','gold','platinum','emerald','diamond','master','grand-master','champion'];
@@ -702,9 +702,9 @@ function medalMarkup(name,instrument,microphone,profileId){
  const tier=performerMedals.get(String(profileId||''))?.get(category)?.tier||0;
  const artwork=instrument==='rhythm_guitar'?'rhythm_guitar':category;
  const fallback='assets/medals/'+artwork+'-fallback.png';
- const img='<img class="yarg-member-medal" src="'+medalAsset(artwork,tier)+'" onerror="this.onerror=null;this.src=\''+fallback+'\'" alt="'+esc(category+' : '+(tier?medalNames[tier-1]:'Non classé'))+'">';
+ const img='<img class="yarg-member-instrument-icon" src="'+medalAsset(artwork,tier)+'" onerror="this.onerror=null;this.src=\''+fallback+'\'" alt="'+esc(category+' : '+(tier?medalNames[tier-1]:'Non classé'))+'">';
  if(IS_PUBLIC_DISPLAY||!profileId||!performerMedals.has(String(profileId)))return img;
- return '<button type="button" class="yarg-member-medal-button" data-collection-user="'+esc(String(profileId))+'" data-collection-name="'+esc(name)+'" title="Voir les médailles de '+esc(name)+'" aria-label="Voir les médailles de '+esc(name)+'">'+img+'</button>';
+ return '<button type="button" class="yarg-member-instrument-icon-button" data-collection-user="'+esc(String(profileId))+'" data-collection-name="'+esc(name)+'" title="Voir les médailles de '+esc(name)+'" aria-label="Voir les médailles de '+esc(name)+'">'+img+'</button>';
 }
 function openMedalCollection(userId,name,button){
  const collection=performerMedals.get(String(userId));if(!collection)return;
