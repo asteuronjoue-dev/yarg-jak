@@ -45,6 +45,12 @@ main.wrap{padding:27px 0 70px}h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 8
 .hall-content{padding:8px 22px 18px;overflow-wrap:anywhere}.hall-content h3{font-size:15px;color:var(--orange2);margin:18px 0 8px}.hall-content li{padding:4px 0;line-height:1.5}
 .empty{padding:17px 12px;color:#c2d0d5;text-align:center;border:1px dashed #52676e;border-radius:11px}
 .about-actions{display:grid;gap:12px;margin:17px 0 35px}
+.about-actions.top-actions{grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 28px}
+.about-actions.top-actions .about-action{min-height:54px;padding:12px 14px}
+.host-invite{margin-top:18px;border-color:#8c6bba;color:#eadcff;background:#2a2038}
+.host-invite:hover,.host-invite:focus-visible{background:#3a2b4d;border-color:#c5a7f2}
+@media(max-width:760px){.about-actions.top-actions{grid-template-columns:1fr}}
+
 .about-action{display:flex;align-items:center;justify-content:center;min-height:57px;padding:15px 17px;border:1px solid #4e656c;border-radius:13px;text-decoration:none;background:#253239;color:#e5f6f7;font-weight:850;cursor:pointer;text-align:center;font-size:1rem}
 .about-action:hover,.about-action:focus-visible{background:#31434a;border-color:#8fe5d7}
 .about-action.song-add{border-color:#ad8556;color:#ffdda8;background:#30271e}
@@ -158,6 +164,11 @@ main.wrap{padding:27px 0 70px}h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 8
 <main class="wrap">
 <h1>À Propos</h1>
 <p class="intro">Des infos pour découvrir Asteur On Jam, comprendre comment la file fonctionne et retrouver les souvenirs de nos soirées.</p>
+<div class="about-actions top-actions">
+ <button type="button" class="about-action" id="yargFeedbackOpen">💬 Suggestions, commentaires et bugs</button>
+ <a class="about-action song-add" href="demande.html">➕ Demander un ajout au catalogue</a>
+ <a class="about-action support-link" href="soutenir.html">💚 Soutenir le projet</a>
+</div>
 <details class="about-fold" id="guide">
  <summary>🧭 Tutoriel — Premiers pas sur le site (version brouillon)</summary>
  <div class="about-body">
@@ -371,14 +382,11 @@ main.wrap{padding:27px 0 70px}h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 8
   <div class="hall-list" id="hallOfFame"><div class="empty">Ouvre cette section pour consulter les archives.</div></div>
  </div>
 </details>
-<div class="about-actions">
- <button type="button" class="about-action" id="yargFeedbackOpen">💬 Suggestions, commentaires et bugs</button>
- <a class="about-action song-add" href="demande.html">➕ Demander un ajout au catalogue</a>
- <a class="about-action support-link" href="soutenir.html">💚 Soutenir le projet</a>
-</div>
+
 <section class="host-info" aria-labelledby="host-title">
  <h2 id="host-title">À propos de l’hôte</h2>
  <p>Pour discuter avec la personne derrière Asteur On Jam, voici où me retrouver.</p>
+  <a class="about-action host-invite" href="mailto:asteur.on.joue@gmail.com?subject=Invitation%20%C3%A0%20une%20soir%C3%A9e%20priv%C3%A9e%20%E2%80%94%20Asteur%20On%20Jam&amp;body=Salut!%0A%0AJ'aimerais%20inviter%20Asteur%20On%20Jam%20pour%20un%20party%20Rock%20Band%20%2F%20karaok%C3%A9%20chez%20nous!%0A%0ADate%20souhait%C3%A9e%20%3A%0AHeure%20de%20d%C3%A9but%20et%20dur%C3%A9e%20approximative%20%3A%0AVille%20%2F%20endroit%20(adresse%20compl%C3%A8te%20%C3%A0%20confirmer)%20%3A%0ANombre%20de%20personnes%20attendues%20%3A%0A%0A%C3%89quipement%20d%C3%A9j%C3%A0%20disponible%20sur%20place%20(t%C3%A9l%C3%A9viseur%20ou%20projecteur%2C%20haut-parleurs%2C%20etc.)%20%3A%0A%C3%89quipement%20que%20vous%20devriez%20apporter%20(instruments%2C%20micros%2C%20syst%C3%A8me%20de%20son%2C%20%C3%A9clairage%2C%20%C3%A9cran...)%20%3A%0A%0AAcc%C3%A8s%20et%20installation%20(stationnement%2C%20escaliers%2C%20espace%20disponible%2C%20prises%20%C3%A9lectriques)%20%3A%0ADemandes%20particuli%C3%A8res%20(ambiance%2C%20chansons%2C%20contraintes%20de%20bruit%2C%20etc.)%20%3A%0A%0AMon%20nom%20et%20la%20meilleure%20fa%C3%A7on%20de%20me%20joindre%20%3A%0A%0AMerci!">🏠 Viens chez nous!</a>
  <div class="contact-grid">
   <div class="contact-item"><strong>Instagram</strong><a href="https://www.instagram.com/drfunkadelicmcmasterflex/" target="_blank" rel="noopener noreferrer">@drfunkadelicmcmasterflex</a></div>
   <div class="contact-item"><strong>Discord</strong><a href="https://discord.com/users/216045676314886144" target="_blank" rel="noopener noreferrer">Voir mon profil Discord</a></div>
