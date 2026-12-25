@@ -825,6 +825,33 @@ function renderMcWithdrawals(){
   return `<div class="mc-withdrawal"><strong>❌ ${esc(x.name)}</strong> s’est retiré de <strong>${esc(r?.song_title||'Chanson archivée')}</strong><span class="muted">${esc(when)}</span></div>`;
  }).join('');
 }
+function syncPartyInstrumentControls(){
+ const available=snapshot?.session?.instruments_available||{};
+ document.querySelectorAll('[data-party-instrument]').forEach(input=>{
+  const key=input.dataset.partyInstrument;
+  input.checked=typeof available[key]==='boolean'?available[key]:true;
+ });
+}
+let partyInstrumentSaveBusy=false;
+document.querySelectorAll('[data-party-instrument]').forEach(input=>{
+ input.addEventListener('change',async()=>{
+  if(partyInstrumentSaveBusy)return;
+  const status=$('mc-instrument-save-status');
+  const available={};
+  document.querySelectorAll('[data-party-instrument]').forEach(control=>{available[control.dataset.partyInstrument]=control.checked;});
+  partyInstrumentSaveBusy=true;
+  if(status)status.textContent='Enregistrement…';
+  try{
+   const {error}=await sb.rpc('yarg_admin_set_instruments_available',{p_available:available});
+   if(error)throw error;
+   if(status)status.textContent='Enregistré';
+  }catch(err){
+   if(status)status.textContent='Erreur d’enregistrement';
+   console.error('Impossible d’enregistrer les instruments disponibles :',err);
+   if(snapshot)syncPartyInstrumentControls();
+  }finally{partyInstrumentSaveBusy=false;}
+ });
+});
 function render(){
  const openMemberTools=new Set([...document.querySelectorAll('details[data-mc-tools-request][open]')].map(el=>el.dataset.mcToolsRequest));
  const openHistoryTools=new Set([...document.querySelectorAll('details[data-mc-history-request][open]')].map(el=>el.dataset.mcHistoryRequest));
