@@ -104,38 +104,18 @@ body.yarg-unified-page fieldset{background:#1b2024;border-color:#354047}
 .member .stage-name-help{display:block;margin-top:5px;font-size:.77rem;line-height:1.4;color:#acbec5}
 .instrument-chooser{min-width:0}
 .instrument-icons{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
-/* Keep the original single-row desktop flow; use a 3-column instrument grid plus an auxiliary row on phones. */
 .instrument-primary-row,.instrument-auxiliary-row{display:contents}
-.instrument-choice.extra-vocals-choice{
- margin-left:auto;
- width:auto;min-width:139px;max-width:180px;min-height:55px;flex:0 0 auto;
- display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:5px 9px;
- border:2px solid #56646c;background:#242a2f;color:#bac5cc;
-}
-.instrument-choice.extra-vocals-choice img{
- width:35px;height:35px;flex:0 0 35px;filter:grayscale(1) brightness(.7);opacity:.8;
-}
-.instrument-choice.extra-vocals-choice[aria-pressed="true"]{
- border-color:#72bdff;background:#153e65;color:#d5eeff;
- box-shadow:0 0 0 1px rgba(75,169,255,.35);
-}
-.instrument-choice.extra-vocals-choice[aria-pressed="true"] img{
- filter:none; /* Show the original microphone fallback icon when selected. */
- opacity:1;
-}
-.extra-vocals-label{display:block;flex:1;font-size:.77rem;font-weight:900;line-height:1.13;text-align:left;max-width:100px}
-@media(max-width:600px){
- .instrument-choice.extra-vocals-choice{min-width:126px;min-height:49px;padding:4px 7px;gap:6px}
- .instrument-choice.extra-vocals-choice img{width:30px;height:30px;flex-basis:30px}
- .extra-vocals-label{font-size:.71rem}
-}
-.member .vocal-only-harmony{grid-column:1/-1}
-.instrument-choice{width:56px;height:55px;flex:0 0 56px;display:grid;place-items:center;padding:3px;background:#202d32;border:1px solid #445862;border-radius:10px}
-.instrument-choice img{width:43px;height:43px;object-fit:contain}
-.instrument-flex-mark{font-size:2rem;font-weight:950;color:#a0d8ce;line-height:1}
+.instrument-choice{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;padding:4px;background:#202d32;border:1px solid #445862;border-radius:10px}
+.instrument-choice img{width:48px;height:48px;object-fit:contain}
 .instrument-choice[aria-pressed="true"]{border:2px solid #62d9ba;background:#244038}
 .instrument-choice:disabled{opacity:.27;cursor:not-allowed}
 .instrument-choice:focus-visible{outline:2px solid #ff8a24;outline-offset:2px}
+.instrument-choice.extra-vocals-choice{margin-left:auto}
+.instrument-choice.extra-vocals-choice img{filter:grayscale(1) brightness(.7);opacity:.8}
+.instrument-choice.extra-vocals-choice[aria-pressed="true"]{border-color:#72bdff;background:#153e65}
+.instrument-choice.extra-vocals-choice[aria-pressed="true"] img{filter:none;opacity:1}
+.extra-vocals-label{display:none}
+.instrument-flex-mark{font-size:2rem;font-weight:950;color:#a0d8ce;line-height:1}
 .instrument-information{border:1px solid #38535d;background:#17272d;border-radius:9px;padding:8px 10px}
 .instrument-information strong{font-size:.88rem}
 .instrument-information small{display:block;color:#d2e1e5;font-size:.79rem;line-height:1.4;margin-top:3px}
@@ -145,38 +125,14 @@ body.yarg-unified-page fieldset{background:#1b2024;border-color:#354047}
 .member .guitar-tile img{height:43px}
 @media(max-width:600px){
  .member .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- /* Up to six instruments: three large, equally-sized touch targets per row. */
- .instrument-icons{--instrument-mobile-gap:8px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:var(--instrument-mobile-gap)}
- .instrument-primary-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--instrument-mobile-gap);min-width:0;width:100%}
- .instrument-primary-row .instrument-choice{width:100%;height:clamp(88px,24vw,118px);min-width:0;flex:none;padding:4px}
- .instrument-primary-row .instrument-choice img{width:clamp(60px,19vw,88px);height:clamp(60px,19vw,88px);max-width:100%;object-fit:contain}
- /* FLEX matches a main tile's width, beside the wider singing option. */
- .instrument-auxiliary-row{display:flex;align-items:stretch;justify-content:flex-end;gap:var(--instrument-mobile-gap);min-height:clamp(88px,24vw,118px)}
- .instrument-auxiliary-row .instrument-choice:not(.extra-vocals-choice){width:calc((100% - 16px) / 3);height:clamp(88px,24vw,118px);flex:0 0 calc((100% - 16px) / 3)}
- .instrument-auxiliary-row .instrument-flex-mark{font-size:clamp(2.6rem,11vw,4rem)}
- .instrument-choice.extra-vocals-choice{margin-left:0;width:auto;max-width:none;min-width:0;min-height:clamp(88px,24vw,118px);height:auto;flex:1 1 0;padding:8px;gap:7px}
- .instrument-choice.extra-vocals-choice img{width:clamp(60px,19vw,88px);height:clamp(60px,19vw,88px);flex:0 0 clamp(60px,19vw,88px)}
- .extra-vocals-label{font-size:clamp(1rem,4.2vw,1.3rem);font-weight:950;line-height:1.16;text-align:center;max-width:none;white-space:pre-line}
+ .instrument-icons{gap:7px;flex-wrap:wrap;align-items:center}
+ .instrument-choice{width:54px;height:54px;flex-basis:54px;padding:3px}
+ .instrument-choice img{width:45px;height:45px}
+ .instrument-choice.extra-vocals-choice{margin-left:auto}
  .member .guitar-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
  .member .guitar-tile{min-height:72px;font-size:.67rem}
  .member .guitar-tile img{height:36px}
  .member .vocal-row{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-/* Grow the artwork with the available display width, without changing phone-sized icons. */
-@media(min-width:760px){
- .instrument-choice:not(.extra-vocals-choice){
-  width:clamp(64px,8vw,76px);height:clamp(64px,8vw,76px);
-  flex:0 0 clamp(64px,8vw,76px);
- }
- .instrument-choice:not(.extra-vocals-choice) img{
-  width:clamp(52px,6.6vw,64px);height:clamp(52px,6.6vw,64px);
- }
- .instrument-flex-mark{font-size:clamp(2.3rem,4vw,2.9rem)}
- .instrument-choice.extra-vocals-choice{min-height:clamp(64px,8vw,76px)}
- .instrument-choice.extra-vocals-choice img{
-  width:clamp(40px,5vw,50px);height:clamp(40px,5vw,50px);
-  flex-basis:clamp(40px,5vw,50px);
- }
 }
 @media(max-width:390px){.member .guitar-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:372px){
@@ -498,7 +454,6 @@ function render(){
    }
   }
   const chooser=document.createElement('div');chooser.className='instrument-chooser';
-  const label=document.createElement('strong');label.textContent='Instrument *';chooser.append(label);
   const icons=document.createElement('div');icons.className='instrument-icons';icons.setAttribute('role','group');icons.setAttribute('aria-label','Choisir un instrument');
   const primaryIcons=document.createElement('div');primaryIcons.className='instrument-primary-row';
   const auxiliaryIcons=document.createElement('div');auxiliaryIcons.className='instrument-auxiliary-row';
