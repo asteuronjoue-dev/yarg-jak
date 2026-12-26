@@ -98,6 +98,12 @@ main.wrap{padding:27px 0 70px}h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 8
 .guide-section-body strong{color:#fff}
 .guide-section-body ul{margin:7px 0 12px;padding-left:23px}
 .guide-section-body li{margin:7px 0}
+.guitar-technique-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+.guitar-technique{display:grid;grid-template-columns:82px minmax(0,1fr);align-items:center;gap:9px;min-width:0;padding:8px;border:1px solid #3e5961;border-radius:10px;background:#1b2c33}
+.guitar-technique svg{display:block;width:82px;height:58px;overflow:visible}
+.guitar-technique p{margin:0;font-size:.82rem;line-height:1.35;color:#d7e6eb}
+.guitar-technique p strong{display:block;color:#a8f1df;margin-bottom:2px}
+@media(max-width:520px){.guitar-technique-grid{grid-template-columns:1fr}.guitar-technique{grid-template-columns:76px minmax(0,1fr)}.guitar-technique svg{width:76px}}
 .guide-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:13px 0}
 .guide-icon-card{min-width:0;padding:13px 12px;border:1px solid #48636b;border-radius:12px;background:#23333b}
 .guide-icon-card img{display:block;width:74px;height:74px;object-fit:contain;margin:0 auto 7px}
@@ -230,10 +236,25 @@ main.wrap{padding:27px 0 70px}h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 8
       <li><strong>Main droite :</strong> quand la note atteint la ligne de jeu, actionne la <strong>barre de grattage</strong> (<em>strum bar</em>) vers le haut ou vers le bas. Appuyer sur les frettes seulement ne suffit généralement pas.</li>
       <li><strong>Deux ou trois notes collées ensemble?</strong> C'est un <em>accord</em> : maintiens tous les boutons indiqués et gratte une seule fois pour cet accord.</li>
       <li><strong>Note longue?</strong> Garde la ou les frettes enfoncées jusqu'au bout de la ligne qui suit la note.</li>
-      <li><strong>Note simple :</strong> si tu maintiens plusieurs boutons de frette en même temps, seule la frette la plus élevée est prise en compte. Tu n'as donc pas besoin de relâcher les frettes plus basses à chaque changement de note.</li>
-      <li><strong>Hammer-ons et pull-offs (HOPO) :</strong> certaines notes spéciales peuvent être jouées sans actionner la barre de grattage après la première note. Pour un <em>hammer-on</em>, appuie sur la nouvelle frette au moment où la note arrive. Pour un <em>pull-off</em>, passe à une frette plus basse en relâchant celle que tu tenais. Le contour des notes indique généralement qu'elles sont jouables de cette façon.</li>
-      <li><strong>Tap notes :</strong> ces notes spéciales peuvent être jouées en appuyant simplement sur les boutons de frette au bon moment, sans gratter. Tu peux donc les « taper » directement avec les doigts de ta main gauche.</li>
      </ol>
+     <div class="guitar-technique-grid" aria-label="Illustrations des notes spéciales à la guitare">
+      <div class="guitar-technique">
+       <svg viewBox="0 0 100 64" role="img" aria-label="Trois frettes maintenues, seule la plus haute est active"><rect x="8" y="12" width="84" height="40" rx="7" fill="#263e47" stroke="#66818a"/><path d="M34 13v38M60 13v38" stroke="#82979d" stroke-width="2"/><circle cx="21" cy="32" r="8" fill="#35c98b"/><circle cx="47" cy="32" r="8" fill="#e65b61"/><circle cx="73" cy="32" r="8" fill="#f2c94c" stroke="#fff" stroke-width="2"/><path d="M73 4v8m-4-4 4 4 4-4" stroke="#fff" stroke-width="2" fill="none"/><text x="73" y="62" text-anchor="middle" font-size="8" fill="#fff">seule active</text></svg>
+       <p><strong>Frette la plus haute</strong>Si plusieurs frettes sont tenues, seule la plus éloignée de la tête du manche compte pour une note simple.</p>
+      </div>
+      <div class="guitar-technique">
+       <svg viewBox="0 0 100 64" role="img" aria-label="Hammer-on : passer d'une note basse à une frette plus haute sans gratter"><rect x="8" y="13" width="84" height="38" rx="7" fill="#263e47" stroke="#66818a"/><path d="M34 14v36M60 14v36" stroke="#82979d" stroke-width="2"/><circle cx="21" cy="32" r="8" fill="#35c98b"/><circle cx="73" cy="32" r="8" fill="#f2c94c"/><path d="M29 8Q49 -1 67 8" stroke="#a8f1df" stroke-width="2.5" fill="none"/><path d="m61 4 7 4-7 4" stroke="#a8f1df" stroke-width="2.5" fill="none"/><text x="50" y="62" text-anchor="middle" font-size="8" fill="#fff">sans gratter</text></svg>
+       <p><strong>Hammer-on</strong>Après la première note grattée, appuie sur une frette plus haute sans regratter.</p>
+      </div>
+      <div class="guitar-technique">
+       <svg viewBox="0 0 100 64" role="img" aria-label="Pull-off : relâcher une frette haute pour revenir à une frette plus basse"><rect x="8" y="13" width="84" height="38" rx="7" fill="#263e47" stroke="#66818a"/><path d="M34 14v36M60 14v36" stroke="#82979d" stroke-width="2"/><circle cx="21" cy="32" r="8" fill="#35c98b" stroke="#fff" stroke-width="2"/><circle cx="73" cy="32" r="8" fill="#f2c94c"/><path d="M68 7Q48 -2 29 7" stroke="#a8f1df" stroke-width="2.5" fill="none"/><path d="m35 3-7 4 7 4" stroke="#a8f1df" stroke-width="2.5" fill="none"/><text x="50" y="62" text-anchor="middle" font-size="8" fill="#fff">sans gratter</text></svg>
+       <p><strong>Pull-off</strong>Relâche la frette haute pour revenir à une frette plus basse, sans regratter.</p>
+      </div>
+      <div class="guitar-technique">
+       <svg viewBox="0 0 100 64" role="img" aria-label="Tap note : appuyer sur la frette sans utiliser la barre de grattage"><rect x="8" y="13" width="84" height="38" rx="7" fill="#263e47" stroke="#66818a"/><path d="M34 14v36M60 14v36" stroke="#82979d" stroke-width="2"/><circle cx="73" cy="32" r="9" fill="#f2c94c" stroke="#fff" stroke-width="2"/><path d="M73 1v16m-6-7 6 7 6-7" stroke="#a8f1df" stroke-width="2.5" fill="none"/><text x="50" y="62" text-anchor="middle" font-size="8" fill="#fff">tap !</text></svg>
+       <p><strong>Tap note</strong>Appuie directement sur la frette au bon moment : pas besoin de toucher à la barre de grattage.</p>
+      </div>
+     </div>
      <h4>Whammy bar, Star Power et activation</h4>
      <p>La <strong>barre de vibrato (whammy)</strong> est le petit bras mobile près de la barre de grattage. Bouge-le pendant une <strong>note longue tenue</strong> : ça fait varier le son et, pendant certaines phrases spéciales, ça peut remplir davantage ta jauge de Star Power.</p>
      <p>Le <strong>Star Power</strong> (aussi appelé <em>Overdrive</em>) se gagne en réussissant des phrases de notes spéciales, souvent lumineuses. Une fois la jauge suffisamment remplie, <strong>lève le manche de la guitare</strong> ou appuie sur le bouton d'activation assigné à ton instrument. Tu obtiens temporairement un bonus de points.</p>
