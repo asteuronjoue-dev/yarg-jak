@@ -523,6 +523,8 @@ body.yarg-unified-page{
  </section>
 </section>
 <div id="settings-tab" hidden>
+<section class="card" id="party-name-section"><h2>🎉 Nom de la soirée</h2><form id="settings-form"><div class="grid"><label>Nom de la soirée<input id="party-name" maxlength="100" required></label><label>Nom du MC<input id="mc-name" maxlength="60" required></label></div><button class="primary" type="submit">Enregistrer le nom</button></form></section>
+
 <section class="card" id="mc-instrument-availability">
  <div class="flex"><div><h2>🎸 Instruments disponibles</h2><p class="help">Active uniquement le matériel que tu apportes à cette soirée. Chaque instrument est géré séparément.</p></div><span id="mc-instrument-save-status" class="muted" role="status">Chargement…</span></div>
  <h3 class="mc-instrument-group">Guitares</h3>
@@ -547,10 +549,11 @@ body.yarg-unified-page{
  </div>
  <p class="help">Les modifications sont enregistrées automatiquement pour la soirée en cours.</p>
 </section>
-<section class="card"><h2>Configuration de la soirée</h2><form id="settings-form"><div class="grid"><label>Nom de la soirée<input id="party-name" maxlength="100" required></label><label>Nom du MC<input id="mc-name" maxlength="60" required></label></div><div class="mode"><input id="party-mode" type="checkbox"><label for="party-mode">Mode soirée actif : accepter les nouvelles demandes</label></div><button class="primary" type="submit">Enregistrer les réglages</button></form><p class="help">Désactiver le Mode soirée ferme les demandes, mais n’archive pas la soirée. Pour la faire apparaître au Hall of Fame, utilise « Terminer et archiver la soirée » ci-dessous.</p></section>
 
-<section class="card" id="band-visibility-section"><h2>Comptes Rockstar visibles dans les invitations</h2><p class="help">Décoche les Rockstars absentes de cette soirée. Leurs comptes, invitations déjà envoyées et performances restent intacts. Les choix se réinitialisent à la prochaine soirée.</p><div class="actions" id="band-visibility-bulk" style="margin:0 0 16px"><button type="button" id="band-show-all" class="success">Tout afficher</button><button type="button" id="band-hide-all" class="danger">Tout masquer</button></div><div id="band-visibility-list" class="band-visibility-list"><p class="muted">Chargement des comptes…</p></div><div id="band-visibility-status" class="help" role="status" aria-live="polite"></div></section>
-<section class="card"><h2>Terminer et archiver la soirée</h2><p>Clôture la soirée en cours, conserve son historique et prépare une nouvelle session fermée. Termine ou passe d’abord toute chanson encore sur scène.</p><button type="button" id="archive-party-button" class="danger">⏹ Terminer et archiver la soirée</button><p class="help">Le nom de la soirée se modifie dans « Configuration de la soirée », juste au-dessus.</p></section></div>
+<section class="card" id="band-visibility-section"><h2>👥 Qui est présent à la soirée?</h2><p class="help">Décoche les Rockstars absentes de cette soirée. Leurs comptes, invitations déjà envoyées et performances restent intacts. Les choix se réinitialisent à la prochaine soirée.</p><div class="actions" id="band-visibility-bulk" style="margin:0 0 16px"><button type="button" id="band-show-all" class="success">Tout afficher</button><button type="button" id="band-hide-all" class="danger">Tout masquer</button></div><div id="band-visibility-list" class="band-visibility-list"><p class="muted">Chargement des comptes…</p></div><div id="band-visibility-status" class="help" role="status" aria-live="polite"></div></section>
+
+<section class="card" id="party-controls-section"><h2>🚀 Lancer et terminer la soirée</h2><div class="mode"><input id="party-mode" type="checkbox"><label for="party-mode">Mode soirée actif : accepter les nouvelles demandes</label></div><button class="primary" type="button" id="save-party-controls">Enregistrer les réglages et lancer la soirée</button><p class="help">Désactiver le Mode soirée ferme les demandes, mais n’archive pas la soirée. Pour faire apparaître la soirée au Hall of Fame, termine-la avec le bouton ci-dessous.</p><button type="button" id="archive-party-button" class="danger">⏹ Terminer et archiver la soirée</button><p class="help">La soirée est clôturée, son historique est conservé et une nouvelle session fermée est préparée. Termine ou passe d’abord toute chanson encore sur scène.</p></section>
+</div>
 <section id="playlists-tab" hidden>
   <section class="card">
     <h2>🎶 Playlists publiques</h2>
@@ -1135,7 +1138,9 @@ document.querySelectorAll('button[data-tab]').forEach(b=>b.onclick=()=>{
 
 
 
-$('settings-form').onsubmit=async e=>{e.preventDefault();busy=true;try{const {error}=await sb.rpc('yarg_admin_save_settings',{p_name:$('party-name').value.trim(),p_mc:$('mc-name').value.trim(),p_party_mode:$('party-mode').checked});if(error)throw error;notice('Réglages enregistrés.');hasLoadedSettings=false;busy=false;await load();}catch(e){busy=false;notice(e.message,true)}};
+async function savePartySettings(){if(busy)return;busy=true;try{const {error}=await sb.rpc('yarg_admin_save_settings',{p_name:$('party-name').value.trim(),p_mc:$('mc-name').value.trim(),p_party_mode:$('party-mode').checked});if(error)throw error;notice('Réglages enregistrés.');hasLoadedSettings=false;busy=false;await load();}catch(e){busy=false;notice(e.message,true)}}
+$('settings-form').onsubmit=async e=>{e.preventDefault();await savePartySettings()};
+$('save-party-controls').onclick=savePartySettings;
 
 
 const ownerData={players:[],library:[],titles:[],credits:[],oldGuard:[]};
